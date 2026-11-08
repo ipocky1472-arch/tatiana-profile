@@ -43,6 +43,7 @@
 .ff7-case .ff7-voice-demo-controls{min-width:0}.ff7-case .ff7-voice-demo-controls [role=tablist]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .ff7-case .ff7-voice-demo-controls [role=tab]{border:1px solid #6a8093;background:#1e3144;color:#e6f0f7;min-height:44px;font-size:12px}
 .ff7-case .ff7-voice-demo-controls [role=tab][aria-selected=true]{background:#8fcdff;color:#10243a;border-color:#8fcdff}
+.ff7-case .ff7-voice-skills{display:grid;gap:7px;margin-top:18px}.ff7-case .ff7-voice-skills button{min-height:42px;text-align:left;padding:9px 12px;border:1px solid #4b6880;background:#23394d;color:#e8f3fa;font-size:11px;line-height:1.5;transition:background .25s ease,color .25s ease}.ff7-case .ff7-voice-skills button:hover,.ff7-case .ff7-voice-skills button[aria-pressed=true]{background:#a5d8fa;color:#10243a;border-color:#a5d8fa}
 .ff7-case .ff7-voice-example{border-top:1px solid #506479;margin-top:24px;padding-top:20px}.ff7-case .ff7-voice-example small{display:block;font-size:10px;letter-spacing:.07em;color:#a8c7df}
 .ff7-case .ff7-voice-example strong{display:block;font-size:24px;line-height:1.4;margin:15px 0}.ff7-case .ff7-voice-example p{font-size:11px;color:#a9bfd0}
 .ff7-case .ff7-voice-settings{border-top:1px solid #506479;margin-top:24px}.ff7-case .ff7-voice-settings summary{cursor:pointer;padding:17px 0;font-size:12px}.ff7-case .ff7-voice-settings p{font-size:11px;line-height:1.8;color:#c9d9e6;margin-bottom:12px}
