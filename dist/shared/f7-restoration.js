@@ -27,7 +27,7 @@
       <div class="ff7-source-tabs" role="tablist" aria-label="${esc(frameNames[group])}展板">
       ${entries.map((item,index) => `<button type="button" role="tab" aria-selected="${index===0}" tabindex="${index===0?0:-1}" data-index="${index}"><b>${String(index+1).padStart(2,'0')}</b><span>${esc(item.name)}</span>${item.note?'<i>待核对</i>':''}</button>`).join('')}
       </div><div class="ff7-source-panel" role="tabpanel" tabindex="0">
-        <div class="ff7-source-media"><button type="button" class="ff7-source-image" data-zoom="${entries[0].src}" data-alt="${esc(entries[0].name)}"><img src="${entries[0].src}" alt="${esc(entries[0].name)}，Figma 原稿节点 ${entries[0].id}" loading="lazy"><span>放大原稿 ↗</span></button></div>
+        <div class="ff7-source-media"><button type="button" class="ff7-source-image" data-zoom="${entries[0].src}" data-alt="${esc(entries[0].name)}"><img src="${entries[0].src}" alt="${esc(entries[0].name)}，Figma 原稿节点 ${entries[0].id}" width="1920" height="1080" loading="lazy"><span>放大原稿 ↗</span></button></div>
         <div class="ff7-source-meta"><div><span class="ff7-source-node">${entries[0].id}</span><h4>${esc(entries[0].name)}</h4><p class="ff7-source-note-text">${esc(entries[0].note)}</p></div><a href="${figmaUrl(entries[0].id)}" target="_blank" rel="noopener noreferrer">查看 Figma 节点 ↗</a></div>
         <details class="ff7-transcript"><summary>查看原稿文字转录</summary><div class="ff7-transcript-body"></div></details>
       </div>`;
@@ -134,8 +134,8 @@
   voiceDemo.innerHTML=`<div class="ff7-source-heading"><div><span>VOICE / INTERACTIVE INDEX</span><h3>探索原稿中的技能与设置</h3></div><p>此处分类、切换和展开是网页浏览演示；示例指令与界面图片取自 Figma 原稿。</p></div>
     <div class="ff7-voice-demo-grid"><div class="ff7-voice-demo-controls"><div role="tablist" aria-label="语音技能分类">${voiceExamples.map((item,i)=>`<button type="button" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-index="${i}">${item.name}</button>`).join('')}</div>
     <div class="ff7-voice-example"><small>原稿技能示例 / 点击分类切换</small><strong>“我要去好特卖”</strong><p>原稿节点 1:6242</p></div>
-    <details class="ff7-voice-settings"><summary>展开语音设置页面 ↗</summary><div><p>唤醒词 · 自定义应答语 · 语音唤醒开关 · 免提唤醒开关 · 可唤醒位置设置</p><button type="button" data-zoom="/projects/f7/assets/original-frames/portfolio-1-6458.jpg" data-alt="原稿语音设置完整展板"><img src="/projects/f7/assets/original-frames/portfolio-1-6458.jpg" alt="语音设置原稿：唤醒词、自定义应答语与可唤醒位置" loading="lazy">放大完整设置 ↗</button></div></details></div>
-    <button type="button" class="ff7-voice-demo-image" data-zoom="/projects/f7/assets/original-frames/portfolio-1-6242.jpg" data-alt="原稿技能库层级设计与新旧版界面"><img src="/projects/f7/assets/original-frames/portfolio-1-6242.jpg" alt="技能库层级设计与新旧版界面，原稿节点 1:6242" loading="lazy"><span>查看技能库完整原稿 ↗</span></button></div>`;
+    <details class="ff7-voice-settings"><summary>展开语音设置页面 ↗</summary><div><p>唤醒词 · 自定义应答语 · 语音唤醒开关 · 免提唤醒开关 · 可唤醒位置设置</p><button type="button" data-zoom="/projects/f7/assets/original-frames/portfolio-1-6458.jpg" data-alt="原稿语音设置完整展板"><img src="/projects/f7/assets/original-frames/portfolio-1-6458.jpg" alt="语音设置原稿：唤醒词、自定义应答语与可唤醒位置" width="1920" height="1080" loading="lazy">放大完整设置 ↗</button></div></details></div>
+    <button type="button" class="ff7-voice-demo-image" data-zoom="/projects/f7/assets/original-frames/portfolio-1-6242.jpg" data-alt="原稿技能库层级设计与新旧版界面"><img src="/projects/f7/assets/original-frames/portfolio-1-6242.jpg" alt="技能库层级设计与新旧版界面，原稿节点 1:6242" width="1920" height="1080" loading="lazy"><span>查看技能库完整原稿 ↗</span></button></div>`;
   document.querySelector('#voice-design .ff7-settings')?.before(voiceDemo);
   const voiceTabs=[...voiceDemo.querySelectorAll('[role="tab"]')];
   function selectVoiceExample(index){
@@ -161,7 +161,7 @@
   mediaSwitcher.className='ff7-media-switcher';
   mediaSwitcher.innerHTML=`<div class="ff7-source-heading"><div><span>MEDIA / ORIGINAL STATES</span><h3>视觉状态与方案对照</h3></div><p>点击切换原稿中的图标、内容、播放与会员页面；切换效果仅用于网页浏览。</p></div>
     <div class="ff7-media-tabs" role="tablist" aria-label="影音原稿设计状态">${mediaSlides.map(([name],i)=>`<button type="button" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-index="${i}">${name}</button>`).join('')}</div>
-    <div class="ff7-media-stage" role="tabpanel" tabindex="0"><button type="button" data-zoom="" data-alt=""><img alt="" loading="lazy"><span>放大设计 ↗</span></button><div><h4></h4><p></p></div></div>`;
+    <div class="ff7-media-stage" role="tabpanel" tabindex="0"><button type="button" data-zoom="" data-alt=""><img alt="" width="1920" height="1080" loading="lazy"><span>放大设计 ↗</span></button><div><h4></h4><p></p></div></div>`;
   document.querySelector('#media-design .ff7-member')?.before(mediaSwitcher);
   const mediaTabs=[...mediaSwitcher.querySelectorAll('[role="tab"]')];
   function selectMedia(i){
