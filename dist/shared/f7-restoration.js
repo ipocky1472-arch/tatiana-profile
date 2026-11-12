@@ -105,7 +105,7 @@
   const explorer=document.createElement('div');
   explorer.className='ff7-explorer';
   explorer.id='ff7-adas-explorer';
-  explorer.innerHTML=`<div class="ff7-source-heading"><div><span>ADAS ORIGINAL / 45 NODES</span><h3>全部仪表状态与场景</h3></div><p>来自独立 ADAS 原始页面。网页切换只用于查看静态设计稿，不代表量产车机动效。</p></div>
+  explorer.innerHTML=`<div class="ff7-source-heading"><div><span>ADAS ORIGINAL / 45 NODES</span><h3>完整 ADAS 设计成果库</h3></div><p>独立 ADAS 原始页面的 45 个节点全部保留，并按系统状态、环境风险、碰撞预警、驾驶接管、完整仪表与功能卡片重新组织。网页切换只用于查看静态设计稿，不代表量产车机动效。</p></div>
     <div class="ff7-explorer-cats" role="tablist" aria-label="ADAS 场景分类">${Object.entries(categoryNames).map(([key,label],i)=>`<button type="button" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-category="${key}">${label}</button>`).join('')}</div>
     <div class="ff7-explorer-body"><div class="ff7-explorer-list" aria-label="场景列表"></div>
       <div class="ff7-explorer-panel" role="tabpanel" tabindex="0"><button type="button" class="ff7-explorer-image" data-zoom="" data-alt=""><img alt="" loading="lazy"><span>放大查看 ↗</span></button>
