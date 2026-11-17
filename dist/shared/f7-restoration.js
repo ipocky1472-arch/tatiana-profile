@@ -9,6 +9,28 @@
     voice:'智能语音研究、架构与设置', media:'影音娱乐视觉与最终界面',
     related:'HUD、导航与关联体验', archive:'补充设计材料'
   };
+  const galleryLabels = {
+    overview:['PROJECT OVERVIEW','整车主视觉与项目背景。'],
+    research:['RESEARCH & STRATEGY','完整呈现用户调研、问题分析、设计目标与视觉策略；点击图片可放大阅读。'],
+    adas:['ADAS DESIGN PROCESS','完整呈现信息元素、状态规范、仪表迭代、风险场景与功能界面。'],
+    voice:['VOICE DESIGN PROCESS','完整呈现用户旅程、信息架构、卡片探索与个性化设置。'],
+    media:['MEDIA DESIGN PROCESS','完整呈现图标规范、内容卡片、音乐界面与会员信息方案。'],
+    related:['HUD & NAVIGATION','浏览 HUD、导航、天气与驾驶模式等关联座舱设计。']
+  };
+  const displayNames = {
+    '1:4538':'项目封面与整车视觉',
+    '1:4585':'设计目标与竞品分析', '1:4849':'旧版界面问题分析', '1:4954':'风险信息优先级',
+    '1:5829':'用户调研与问题复现', '2050:878':'ADAS 视觉风格', '2050:967':'交互区域划分', '2050:1054':'ADAS 设计目标',
+    '1:4698':'ADAS 信息元素拆解', '1:4841':'场景组件与完整仪表', '1:4883':'中控辅助驾驶界面',
+    '1:5738':'仪表分层与方案迭代', '31:718':'信息元素与场景组件', '31:751':'仪表方案与警示反馈',
+    '2050:1043':'ADAS 设计执行', '2050:1152':'风险场景设计',
+    '1:5994':'语音用户旅程与体验问题', '1:6242':'技能库信息架构', '1:6458':'唤醒与多音区设置',
+    '1:6575':'信息模块与相关界面', '1:6671':'语音卡片与方案迭代', '1:6784':'设计目标与策略',
+    '1:5362':'图标与卡片视觉规范', '1:5554':'内容卡片设计', '1:5664':'音乐界面设计',
+    '1:6982':'影音界面视觉方案', '1:7042':'会员信息方案对照', '1:7143':'会员页面最终方案',
+    '1:5128':'天气状态设计', '1:7604':'驾驶模式氛围设计', '1:7759':'HUD 信息设计', '2050:1596':'导航地图组件化设计'
+  };
+  const labelFor = item => displayNames[item.id] || item.name;
   const publicNote = value => String(value ?? '')
     .replace(/Figma/gi, '')
     .replace(/原稿/g, '设计材料')
@@ -19,7 +41,7 @@
     .replace(/\s{2,}/g, ' ')
     .trim();
   function fadeSwap(image, item, after) {
-    const apply = () => { image.src = item.src; image.alt = item.name; after?.(); };
+    const apply = () => { image.src = item.src; image.alt = labelFor(item); after?.(); };
     if (image.ff7SwapTimer) clearTimeout(image.ff7SwapTimer);
     if (reduceMotion.matches) { apply(); return; }
     image.classList.add('ff7-image-changing');
@@ -31,13 +53,14 @@
     const box = document.createElement('div');
     box.className = 'ff7-source-gallery';
     box.dataset.gallery = group;
-    box.innerHTML = `<div class="ff7-source-heading"><div><span>PROJECT MATERIALS / ${entries.length} BOARDS</span><h3>${esc(frameNames[group])}</h3></div><p>按主题浏览研究图表、设计推导与界面成果；点击展板可放大细节。</p></div>
+    const [galleryTag,galleryDescription] = galleryLabels[group] || ['DESIGN MATERIALS','按主题浏览设计过程与界面成果。'];
+    box.innerHTML = `<div class="ff7-source-heading"><div><span>${esc(galleryTag)} / ${entries.length}</span><h3>${esc(frameNames[group])}</h3></div><p>${esc(galleryDescription)}</p></div>
       <div class="ff7-source-tabs" role="tablist" aria-label="${esc(frameNames[group])}展板">
-      ${entries.map((item,index) => `<button type="button" role="tab" aria-selected="${index===0}" tabindex="${index===0?0:-1}" data-index="${index}"><b>${String(index+1).padStart(2,'0')}</b><span>${esc(item.name)}</span></button>`).join('')}
+      ${entries.map((item,index) => `<button type="button" role="tab" aria-selected="${index===0}" tabindex="${index===0?0:-1}" data-index="${index}"><b>${String(index+1).padStart(2,'0')}</b><span>${esc(labelFor(item))}</span></button>`).join('')}
       </div><div class="ff7-source-panel" role="tabpanel" tabindex="0">
-        <div class="ff7-source-media"><button type="button" class="ff7-source-image" data-zoom="${entries[0].src}" data-alt="${esc(entries[0].name)}"><img src="${entries[0].src}" alt="${esc(entries[0].name)}" width="1920" height="1080" loading="lazy"><span>放大查看 ↗</span></button></div>
-        <div class="ff7-source-meta"><div><span class="ff7-source-node">01 / ${String(entries.length).padStart(2,'0')}</span><h4>${esc(entries[0].name)}</h4><p class="ff7-source-note-text">${esc(publicNote(entries[0].note))}</p></div></div>
-        <details class="ff7-transcript"><summary>查看展板文字</summary><div class="ff7-transcript-body"></div></details>
+        <div class="ff7-source-media"><button type="button" class="ff7-source-image" data-zoom="${entries[0].src}" data-alt="${esc(labelFor(entries[0]))}"><img src="${entries[0].src}" alt="${esc(labelFor(entries[0]))}" width="1920" height="1080" loading="lazy"><span>放大查看 ↗</span></button></div>
+        <div class="ff7-source-meta"><div><span class="ff7-source-node">01 / ${String(entries.length).padStart(2,'0')}</span><h4>${esc(labelFor(entries[0]))}</h4><p class="ff7-source-note-text">${esc(publicNote(entries[0].note))}</p></div></div>
+        <details class="ff7-transcript"><summary>展开图中文字</summary><div class="ff7-transcript-body"></div></details>
       </div>`;
     const tabs = [...box.querySelectorAll('[role="tab"]')];
     const panel = box.querySelector('[role="tabpanel"]');
@@ -48,9 +71,9 @@
       tabs.forEach((tab,i) => { tab.setAttribute('aria-selected', String(i===index)); tab.tabIndex=i===index?0:-1; });
       panel.setAttribute('aria-labelledby', tabs[index].id);
       fadeSwap(image,item);
-      zoom.dataset.zoom=item.src; zoom.dataset.alt=item.name;
+      zoom.dataset.zoom=item.src; zoom.dataset.alt=labelFor(item);
       panel.querySelector('.ff7-source-node').textContent=String(index+1).padStart(2,'0')+' / '+String(entries.length).padStart(2,'0');
-      panel.querySelector('h4').textContent=item.name;
+      panel.querySelector('h4').textContent=labelFor(item);
       panel.querySelector('.ff7-source-note-text').textContent=publicNote(item.note);
       const transcript=panel.querySelector('.ff7-transcript-body');
       transcript.innerHTML=item.texts.length?item.texts.map(text=>'<p>'+esc(text)+'</p>').join(''):'<p>这张展板以图形或界面为主，请放大查看细节。</p>';
@@ -74,8 +97,7 @@
     adas:document.querySelector('#adas-design > .ff7-container'),
     voice:document.querySelector('#voice-design .ff7-container'),
     media:document.querySelector('#media-design .ff7-container'),
-    related:document.querySelector('#adas-design'),
-    archive:document.querySelector('#reflection .ff7-container')
+    related:document.querySelector('#adas-design')
   };
   Object.entries(locations).forEach(([group,parent])=>{
     const node=gallery(group); if (!parent||!node) return;
