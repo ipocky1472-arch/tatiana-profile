@@ -29,27 +29,81 @@
     });
   }
 
-  const stateButtons = [...document.querySelectorAll('.ff7-state-tabs [role="tab"]')];
+  const systemButtons = [...document.querySelectorAll('.ff7-system-tabs [role="tab"]')];
+  const sceneButtons = [...document.querySelectorAll('.ff7-scene-tabs [role="tab"]')];
+  const presetButtons = [...document.querySelectorAll('.ff7-preset-tabs button')];
   const statePanel = document.getElementById('ff7-state-panel');
   const stateImage = document.getElementById('ff7-state-image');
+  const nextStateImage = document.getElementById('ff7-state-next-image');
   const stateZoom = statePanel?.querySelector('[data-zoom]');
-  function selectState(button) {
-    const item = data.states[button.dataset.state];
-    if (!item || !statePanel || !stateImage || !stateZoom) return;
-    stateButtons.forEach(tab => {
-      const selected = tab === button;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
+  const focus = statePanel?.querySelector('.ff7-state-focus');
+  let currentState = 'off';
+  let currentScene = 'normal';
+  function markTabs(buttons, key, dataKey) {
+    buttons.forEach(button => {
+      const selected = button.dataset[dataKey] === key;
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
     });
-    statePanel.setAttribute('aria-labelledby', button.id);
-    swapImage(stateImage, item.image, item.alt);
+  }
+  function renderState() {
+    if (!statePanel || !stateImage || !nextStateImage || !stateZoom) return;
+    const isOff = currentState === 'off';
+    const scene = isOff ? data.scenes.normal : data.scenes[currentScene];
+    const state = data.systemStates[currentState];
+    const item = isOff ? state : scene;
+    markTabs(systemButtons, currentState, 'system');
+    markTabs(sceneButtons, currentScene, 'scene');
+    sceneButtons.forEach(button => {
+      const unavailable = isOff && button.dataset.scene !== 'normal';
+      button.disabled = unavailable;
+      button.setAttribute('aria-disabled', String(unavailable));
+    });
+    presetButtons.forEach(button => {
+      const preset = data.presets[button.dataset.preset];
+      button.setAttribute('aria-pressed', String(preset.state === currentState && preset.scene === currentScene));
+    });
+    const apply = () => {
+      stateImage.src = item.image;
+      stateImage.alt = item.alt;
+      nextStateImage.classList.remove('is-entering');
+      nextStateImage.removeAttribute('src');
+    };
+    if (stateImage.src.endsWith(item.image) || reduceMotion.matches) apply();
+    else {
+      nextStateImage.src = item.image;
+      nextStateImage.alt = item.alt;
+      requestAnimationFrame(() => nextStateImage.classList.add('is-entering'));
+      window.setTimeout(apply, 320);
+    }
     stateZoom.dataset.zoom = item.image;
     stateZoom.dataset.alt = item.alt;
-    document.getElementById('ff7-state-step').textContent = item.step;
-    document.getElementById('ff7-state-title').textContent = item.title;
-    document.getElementById('ff7-state-description').textContent = item.description;
+    statePanel.dataset.focus = isOff ? 'status' : scene.focus;
+    if (focus) focus.setAttribute('aria-label', isOff ? '系统关闭状态提示区域' : scene.label + '重点区域');
+    document.getElementById('ff7-system-label').textContent = state.label;
+    document.getElementById('ff7-risk-label').textContent = isOff ? '无风险叠加' : scene.risk;
+    document.getElementById('ff7-state-title').textContent = isOff ? '系统未开启 · 正常行驶' : state.label + ' · ' + scene.label;
+    document.getElementById('ff7-state-description').textContent = isOff ? state.description : scene.description;
   }
-  wireTabs(stateButtons, selectState);
+  function selectSystem(button) {
+    currentState = button.dataset.system;
+    if (currentState === 'off') currentScene = 'normal';
+    renderState();
+  }
+  function selectScene(button) {
+    if (button.disabled) return;
+    currentScene = button.dataset.scene;
+    renderState();
+  }
+  wireTabs(systemButtons, selectSystem);
+  wireTabs(sceneButtons, selectScene);
+  presetButtons.forEach(button => button.addEventListener('click', () => {
+    const preset = data.presets[button.dataset.preset];
+    currentState = preset.state;
+    currentScene = preset.scene;
+    renderState();
+  }));
+  renderState();
 
   const voiceButtons = [...document.querySelectorAll('.ff7-compare-tabs [role="tab"]')];
   const voicePanel = document.getElementById('ff7-voice-panel');

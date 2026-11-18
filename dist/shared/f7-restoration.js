@@ -92,7 +92,6 @@
     return box;
   }
   const locations={
-    overview:document.querySelector('#overview .ff7-container'),
     research:document.querySelector('#research .ff7-container'),
     adas:document.querySelector('#adas-design > .ff7-container'),
     voice:document.querySelector('#voice-design .ff7-container'),
@@ -105,7 +104,9 @@
     else parent.append(node);
   });
 
-  const categoryNames={system:'系统状态',environment:'环境风险',collision:'碰撞预警',takeover:'驾驶接管',instrument:'完整仪表',cards:'功能卡片',reference:'补充设计'};
+  const categoryNames={system:'系统运行状态',environment:'驾驶情境',collision:'碰撞预警',takeover:'驾驶接管',instrument:'完整仪表',functions:'辅助驾驶功能',cards:'功能组件',reference:'补充设计'};
+  const functionSceneIds=new Set(['1:8842','1:8730']);
+  const groupFor=item=>functionSceneIds.has(item.id)?'functions':item.group;
   const sceneDescriptions={
     '1:8863':'辅助驾驶功能已激活；可与未开启状态对照，观察主车、车道与提示区域。',
     '1:8864':'辅助驾驶功能未开启；可与激活状态对照，查看图形与信息层级。',
@@ -134,7 +135,7 @@
   const explorer=document.createElement('div');
   explorer.className='ff7-explorer';
   explorer.id='ff7-adas-explorer';
-  explorer.innerHTML=`<div class="ff7-source-heading"><div><span>ADAS SCENE LIBRARY / 45 ITEMS</span><h3>完整 ADAS 设计成果库</h3></div><p>45 项状态、场景与组件按系统状态、环境风险、碰撞预警、驾驶接管、完整仪表和功能卡片组织。网页切换只用于浏览静态设计，不代表量产车机动效。</p></div>
+  explorer.innerHTML=`<div class="ff7-source-heading"><div><span>ADAS / COMPLETE DESIGN LIBRARY</span><h3>完整 ADAS 设计成果库</h3></div><p>全部状态、驾驶情境、预警、接管、完整仪表、辅助驾驶功能与组件按实际信息维度组织。网页切换只用于浏览静态设计，不代表量产车机动效。</p></div>
     <div class="ff7-explorer-cats" role="tablist" aria-label="ADAS 场景分类">${Object.entries(categoryNames).map(([key,label],i)=>`<button type="button" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-category="${key}">${label}</button>`).join('')}</div>
     <div class="ff7-explorer-body"><div class="ff7-explorer-list" aria-label="场景列表"></div>
       <div class="ff7-explorer-panel" role="tabpanel" tabindex="0"><button type="button" class="ff7-explorer-image" data-zoom="" data-alt=""><img alt="" loading="lazy"><span>放大查看 ↗</span></button>
@@ -151,7 +152,7 @@
     fadeSwap(viewImage,item);
     view.querySelector('[data-zoom]').dataset.zoom=item.src;
     view.querySelector('[data-zoom]').dataset.alt=item.name;
-    const items=original.adas.filter(entry=>entry.group===category);
+    const items=original.adas.filter(entry=>groupFor(entry)===category);
     const position=Math.max(0,items.findIndex(entry=>entry.id===item.id));
     view.querySelector('.ff7-source-node').textContent=String(position+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
     view.querySelector('h4').textContent=item.name;
@@ -160,7 +161,7 @@
   function selectCategory(key) {
     category=key;
     cats.forEach(b=>{const active=b.dataset.category===key;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});
-    const items=original.adas.filter(item=>item.group===key);
+    const items=original.adas.filter(item=>groupFor(item)===key);
     list.innerHTML=items.map((item,index)=>`<button type="button" data-id="${item.id}" aria-pressed="${index===0}"><span>${esc(item.name)}</span><small>${String(index+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}</small></button>`).join('');
     list.scrollLeft=0;list.scrollTop=0;
     list.querySelectorAll('button').forEach((button,index)=>button.addEventListener('click',()=>selectScene(items[index])));
@@ -178,32 +179,49 @@
   selectCategory(category);
 
   const voiceExamples=[
-    {name:'导航',skills:['我要去公司','我要去好特卖']},
-    {name:'天气',skills:['明天的天气']},
-    {name:'音乐与影音',skills:['我要听童年','我要听好日子','打开我的收藏','播放今日视频']},
-    {name:'车控',skills:['调高空调温度']},
-    {name:'车辆信息',skills:['胎压是多少']}
+    {name:'导航',skills:[{label:'我要去公司',result:'导航技能卡片保留当前分类，再进入对应导航任务。'},{label:'我要去好特卖',result:'具体地点指令被收进导航分类，不需要在跨列内容中重新扫描。'}]},
+    {name:'天气',skills:[{label:'明天的天气',result:'天气指令在单一分类中直接呈现，示例与分类关系保持可见。'}]},
+    {name:'音乐与影音',skills:[{label:'我要听童年',result:'音乐示例以卡片呈现，选择后进入对应内容任务。'},{label:'我要听好日子',result:'新版仍为三步；价值在于先按分类定位，再在同一视野读取具体技能。'},{label:'打开我的收藏',result:'收藏入口归入影音分类，当前选择通过高亮保持可见。'},{label:'播放今日视频',result:'视频指令与音乐内容共享影音分类，但以独立技能卡片区分。'}]},
+    {name:'车控',skills:[{label:'调高空调温度',result:'车控类指令与内容技能分开组织，降低不同任务混排造成的扫描干扰。'}]},
+    {name:'车辆信息',skills:[{label:'胎压是多少',result:'车辆信息单独成类，查询指令与娱乐、导航任务保持清晰边界。'}]}
+  ];
+  const voiceSettings=[
+    {label:'自定义唤醒词',result:'输入与当前唤醒词反馈被放在同一设置关系中。'},
+    {label:'自定义应答语',result:'应答内容与当前选择保持可见，便于确认设置结果。'},
+    {label:'延时聆听',result:'时长选项使用明确的选中状态反馈当前配置。'},
+    {label:'多音区设置',result:'可唤醒位置以音区按钮表达，直接确认当前生效区域。'}
   ];
   const voiceDemo=document.createElement('div');
   voiceDemo.className='ff7-voice-demo';
-  voiceDemo.innerHTML=`<div class="ff7-source-heading"><div><span>VOICE / TASK EXPLORER</span><h3>按分类查看技能与设置</h3></div><p>分类、切换和展开用于网页浏览；示例指令和界面内容均来自项目设计。</p></div>
-    <div class="ff7-voice-demo-grid"><div class="ff7-voice-demo-controls"><div role="tablist" aria-label="语音技能分类">${voiceExamples.map((item,i)=>`<button type="button" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-index="${i}">${item.name}</button>`).join('')}</div>
-    <div class="ff7-voice-skills" aria-label="语音技能卡片"></div>
-    <div class="ff7-voice-example" aria-live="polite"><small>技能示例 / 点击卡片切换</small><strong>“我要去公司”</strong><p>分类与技能卡片保持同一阅读上下文</p></div>
-    <details class="ff7-voice-settings"><summary>展开语音设置页面 ↗</summary><div><p>唤醒词 · 自定义应答语 · 语音唤醒开关 · 免提唤醒开关 · 可唤醒位置设置</p><button type="button" data-zoom="/projects/f7/assets/original-frames/portfolio-1-6458.jpg" data-alt="语音设置完整展板"><img src="/projects/f7/assets/original-frames/portfolio-1-6458.jpg" alt="语音设置：唤醒词、自定义应答语与可唤醒位置" width="1920" height="1080" loading="lazy">放大完整设置 ↗</button></div></details></div>
-    <button type="button" class="ff7-voice-demo-image" data-zoom="/projects/f7/assets/original-frames/portfolio-1-6242.jpg" data-alt="技能库层级设计与新旧版界面"><img src="/projects/f7/assets/original-frames/portfolio-1-6242.jpg" alt="技能库层级设计与新旧版界面" width="1920" height="1080" loading="lazy"><span>查看技能库完整设计 ↗</span></button></div>`;
+  voiceDemo.innerHTML=`<div class="ff7-source-heading"><div><span>VOICE / TASK EXPLORER</span><h3>从分类定位，到技能与设置反馈</h3></div><p>下方交互用于解释网页中的查找逻辑；技能名称、分类和设置内容均对应项目界面。</p></div>
+    <ol class="ff7-voice-task-steps" aria-label="语音技能查找步骤"><li class="is-active"><span>01</span>进入技能库</li><li><span>02</span>选择分类</li><li><span>03</span>选择技能</li><li><span>04</span>查看功能或设置</li></ol>
+    <div class="ff7-voice-mode" aria-label="演示内容"><button type="button" aria-pressed="true" data-mode="skills">技能查找</button><button type="button" aria-pressed="false" data-mode="settings">个性化设置</button></div>
+    <div class="ff7-voice-demo-grid"><div class="ff7-voice-demo-controls"><div class="ff7-voice-categories" role="tablist" aria-label="语音技能分类">${voiceExamples.map((item,i)=>`<button type="button" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-index="${i}">${item.name}</button>`).join('')}</div>
+    <div class="ff7-voice-skills" aria-label="语音技能卡片"></div><div class="ff7-voice-setting-options" aria-label="个性化设置选项" hidden>${voiceSettings.map((item,i)=>`<button type="button" aria-pressed="${i===0}" data-index="${i}">${item.label}</button>`).join('')}</div></div>
+    <div class="ff7-voice-demo-stage"><button type="button" class="ff7-voice-demo-image" data-zoom="/projects/f7/assets/original-frames/portfolio-1-6242.jpg" data-alt="技能库层级设计与新旧版界面"><img src="/projects/f7/assets/original-frames/portfolio-1-6242.jpg" alt="技能库层级设计与新旧版界面" width="1920" height="1080" loading="lazy"><span>放大查看完整设计 ↗</span></button><div class="ff7-voice-example" aria-live="polite"><small>导航 / 技能卡片</small><strong>“我要去公司”</strong><p>导航技能卡片保留当前分类，再进入对应导航任务。</p></div></div></div>`;
   document.querySelector('#voice-design .ff7-settings')?.before(voiceDemo);
-  const voiceTabs=[...voiceDemo.querySelectorAll('[role="tab"]')];
+  const voiceTabs=[...voiceDemo.querySelectorAll('.ff7-voice-categories [role="tab"]')];
   const skillList=voiceDemo.querySelector('.ff7-voice-skills');
+  const settingList=voiceDemo.querySelector('.ff7-voice-setting-options');
+  const modeButtons=[...voiceDemo.querySelectorAll('.ff7-voice-mode button')];
+  const taskSteps=[...voiceDemo.querySelectorAll('.ff7-voice-task-steps li')];
+  const stageImage=voiceDemo.querySelector('.ff7-voice-demo-image img');
+  const stageZoom=voiceDemo.querySelector('.ff7-voice-demo-image');
+  function markSteps(last){taskSteps.forEach((step,i)=>step.classList.toggle('is-active',i<=last));}
   function selectSkill(index){
     const skills=voiceExamples[voiceTabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true')].skills;
     skillList.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-    voiceDemo.querySelector('.ff7-voice-example strong').textContent='“'+skills[index]+'”';
+    const category=voiceExamples[voiceTabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true')];
+    voiceDemo.querySelector('.ff7-voice-example small').textContent=category.name+' / 技能卡片';
+    voiceDemo.querySelector('.ff7-voice-example strong').textContent='“'+skills[index].label+'”';
+    voiceDemo.querySelector('.ff7-voice-example p').textContent=skills[index].result;
+    markSteps(3);
   }
   function selectVoiceExample(index){
     voiceTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
-    skillList.innerHTML=voiceExamples[index].skills.map((skill,i)=>`<button type="button" aria-pressed="${i===0}">${esc(skill)}</button>`).join('');
+    skillList.innerHTML=voiceExamples[index].skills.map((skill,i)=>`<button type="button" aria-pressed="${i===0}">${esc(skill.label)}</button>`).join('');
     skillList.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>selectSkill(i)));
+    markSteps(2);
     selectSkill(0);
   }
   voiceTabs.forEach((tab,i)=>{
@@ -216,10 +234,33 @@
     });
   });
   selectVoiceExample(0);
+  function selectSetting(index){
+    settingList.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+    const item=voiceSettings[index];
+    voiceDemo.querySelector('.ff7-voice-example small').textContent='个性化设置 / 当前配置';
+    voiceDemo.querySelector('.ff7-voice-example strong').textContent=item.label;
+    voiceDemo.querySelector('.ff7-voice-example p').textContent=item.result;
+    markSteps(3);
+  }
+  settingList.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>selectSetting(i)));
+  modeButtons.forEach(button=>button.addEventListener('click',()=>{
+    const settings=button.dataset.mode==='settings';
+    modeButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    voiceDemo.querySelector('.ff7-voice-categories').hidden=settings;
+    skillList.hidden=settings;
+    settingList.hidden=!settings;
+    const image=settings?'/projects/f7/assets/original-frames/portfolio-1-6458.jpg':'/projects/f7/assets/original-frames/portfolio-1-6242.jpg';
+    const alt=settings?'唤醒词、自定义应答与多音区设置完整设计':'技能库层级设计与新旧版界面';
+    fadeSwap(stageImage,{src:image,name:alt});stageZoom.dataset.zoom=image;stageZoom.dataset.alt=alt;
+    if(settings)selectSetting(0);else selectVoiceExample(voiceTabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true'));
+  }));
 
   const mediaSlides=[
-    ['视觉与图标规范','1:5362'],['内容卡片','1:5554'],['音乐界面','1:5664'],
-    ['会员旧新对比','1:7042'],['会员最终页面','1:7143']
+    ['视觉与图标规范','1:5362','扁平大圆角图形连接功能语义与音乐内容，统一同一模块的图形语言。'],
+    ['内容卡片','1:5554','底色、描边、渐变与轻量纹理共同建立内容层级，卡片之间保持一致质感。'],
+    ['音乐界面','1:5664','播放信息、控制区与内容入口共享明确的阅读顺序，保留音乐内容的视觉焦点。'],
+    ['会员旧新对比','1:7042','对照会员等级、成长值、账号与权益在改版前后的信息关系。'],
+    ['会员最终页面','1:7143','最终方案用统一图标与轻量卡片区分层级，同时保留账号与权益的关联。']
   ];
   const mediaSwitcher=document.createElement('div');
   mediaSwitcher.className='ff7-media-switcher';
@@ -229,14 +270,14 @@
   document.querySelector('#media-design .ff7-member')?.before(mediaSwitcher);
   const mediaTabs=[...mediaSwitcher.querySelectorAll('[role="tab"]')];
   function selectMedia(i){
-    const [name,id]=mediaSlides[i],item=original.portfolio.find(x=>x.id===id);
+    const [name,id,description]=mediaSlides[i],item=original.portfolio.find(x=>x.id===id);
     mediaTabs.forEach((tab,j)=>{tab.setAttribute('aria-selected',String(i===j));tab.tabIndex=i===j?0:-1;});
     const img=mediaSwitcher.querySelector('.ff7-media-stage img');
     fadeSwap(img,item);
     mediaSwitcher.querySelector('[data-zoom]').dataset.zoom=item.src;
     mediaSwitcher.querySelector('[data-zoom]').dataset.alt=name;
     mediaSwitcher.querySelector('h4').textContent=name;
-    mediaSwitcher.querySelector('.ff7-media-stage p').textContent='点击图片可放大查看完整界面与视觉细节。';
+    mediaSwitcher.querySelector('.ff7-media-stage p').textContent=description;
   }
   mediaTabs.forEach((tab,i)=>{
     tab.addEventListener('click',()=>selectMedia(i));

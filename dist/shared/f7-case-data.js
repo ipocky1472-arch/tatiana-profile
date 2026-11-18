@@ -1,33 +1,57 @@
 window.FF7_CASE = Object.freeze({
-  states: {
+  systemStates: {
     off: {
-      step: '01 / 04',
-      title: '未开启',
-      description: '对应研究发现 1：状态文案与灰色方向盘图标共同确认辅助驾驶关闭，常规驾驶信息维持稳定位置，为“已激活”提供清晰对照。',
+      label: '未开启',
       image: '/projects/f7/assets/adas/cluster-off.png',
-      alt: '辅助驾驶未开启状态的完整仪表界面'
+      alt: '辅助驾驶未开启状态的完整仪表界面',
+      description: '状态文案与灰色方向盘图标共同确认辅助驾驶关闭；速度、导航和车辆信息仍保持稳定位置。'
     },
     active: {
-      step: '02 / 04',
-      title: '已激活',
-      description: '对应研究发现 1：激活状态提高车道、探测波与状态色的可见性，帮助驾驶者确认系统已进入工作状态及当前辅助范围。',
+      label: '已激活',
       image: '/projects/f7/assets/adas/cluster-active.png',
-      alt: '辅助驾驶已激活状态的完整仪表界面'
+      alt: '辅助驾驶已激活状态的完整仪表界面',
+      description: '激活后，车道、探测波和状态色进入工作态，使驾驶者能够确认系统是否正在提供辅助。'
+    }
+  },
+  scenes: {
+    normal: {
+      label: '正常行驶',
+      risk: '常态反馈',
+      image: '/projects/f7/assets/adas/cluster-active.png',
+      alt: '辅助驾驶已激活的正常行驶仪表界面',
+      focus: 'status',
+      description: '系统处于已激活状态，车道、主车与探测范围持续可见，不抬高额外风险信息。'
     },
-    risk: {
-      step: '03 / 04',
-      title: '风险预警',
-      description: '对应研究发现 2、3：当侧后方来车进入关注区域，风险对象、红色道路区域与短文案共同抬高提示优先级。',
+    environment: {
+      label: '环境风险',
+      risk: '风险关注',
+      image: '/projects/f7/assets/original-frames/adas-1-9849.jpg',
+      alt: '车道识别与驾驶操作提醒的完整仪表界面',
+      focus: 'road',
+      description: '道路与车辆变化进入关注层级，提示区域强调需要观察的环境方向，同时保留完整驾驶上下文。'
+    },
+    collision: {
+      label: '碰撞预警',
+      risk: '高优先级预警',
       image: '/projects/f7/assets/adas/cluster-takeover.png',
-      alt: '侧后方来车风险预警仪表界面'
+      alt: '侧后方来车碰撞风险预警的完整仪表界面',
+      focus: 'left',
+      description: '风险对象、红色道路区域与短文案共同抬高提示优先级，并明确风险来自车辆左后方。'
     },
     takeover: {
-      step: '04 / 04',
-      title: '接管提醒',
-      description: '对应最高优先级警示：接管场景突出方向盘操作与驾驶者责任，用独立场景图说明高优先级视觉反馈。',
-      image: '/projects/f7/assets/adas/takeover.png',
-      alt: '驾驶接管提醒场景图'
+      label: '驾驶接管',
+      risk: '最高优先级',
+      image: '/projects/f7/assets/original-frames/adas-1-9645.jpg',
+      alt: '驾驶接管提醒的完整仪表界面',
+      focus: 'alert',
+      description: '接管提示占据更高信息层级，直接说明方向盘操作与驾驶责任，推动驾驶者重新接管车辆。'
     }
+  },
+  presets: {
+    off: {state: 'off', scene: 'normal', label: '未开启'},
+    active: {state: 'active', scene: 'normal', label: '已激活'},
+    risk: {state: 'active', scene: 'collision', label: '风险预警'},
+    takeover: {state: 'active', scene: 'takeover', label: '接管提醒'}
   },
   voice: {
     before: {
@@ -40,7 +64,7 @@ window.FF7_CASE = Object.freeze({
     after: {
       tag: 'AFTER / 卡片化方案',
       title: '类别、技能与当前选择保持在同一视野',
-      description: '以抽屉收纳、左右分栏和选中高亮组织技能；卡片用图标、短句与个性化插画展示具体指令。',
+      description: '抽屉收纳技能内容，左右分栏承载类别与具体指令；选中高亮帮助用户理解当前位置。',
       image: '/projects/f7/assets/original/voice-card-b.png',
       alt: '新版语音技能卡片界面'
     }
