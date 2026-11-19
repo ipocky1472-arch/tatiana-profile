@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="description" content="UX/UI 设计作品集的机器可读版本，包含飞凡 F7 智能座舱、融创供应商平台、德邦证券与百度搜索改版。">
+  <link rel="canonical" href="https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/chatgpt/">
+  <link rel="alternate" type="text/markdown" href="/portfolio-content.md" title="作品集 Markdown 文本">
+  <title>UX/UI 设计作品集｜ChatGPT 可读版本</title>
+  <style>
+    :root{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#17191c;background:#f7f7f5;line-height:1.75}*{box-sizing:border-box}body{margin:0}main{width:min(920px,calc(100% - 36px));margin:auto;padding:72px 0 100px}header{padding-bottom:34px;border-bottom:1px solid #ccd0d4}h1{font-size:clamp(34px,6vw,62px);line-height:1.12;letter-spacing:-.05em;margin:12px 0 22px}h2{font-size:clamp(25px,4vw,38px);line-height:1.3;margin:64px 0 18px;padding-top:24px;border-top:1px solid #d8dadd}h3{font-size:20px;margin:34px 0 10px}p,li{font-size:16px;color:#464c53}a{color:#145c89;text-underline-offset:4px}.eyebrow{font-size:12px;letter-spacing:.14em;color:#8a4d38;font-weight:700}.notice{background:#e9eef2;padding:18px 21px;margin:28px 0}.project-list{display:grid;gap:12px;padding:0;list-style:none}.project-list a{display:block;padding:15px 17px;border:1px solid #cfd4d8;background:#fff;font-weight:700}.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#d7dade;border:1px solid #d7dade}.meta div{background:#fff;padding:16px}.meta small{display:block;color:#7a8188}.meta strong{display:block;margin-top:6px}.chain{padding-left:20px}.chain li{margin:8px 0}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.links a{border:1px solid #8ba0ae;padding:10px 14px;background:#fff}@media(max-width:600px){main{padding-top:42px}.meta{grid-template-columns:1fr}p,li{font-size:16px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">MACHINE-READABLE PORTFOLIO</p>
+    <h1>UX/UI 设计作品集<br>ChatGPT 可读版本</h1>
+    <p>该页面使用静态语义 HTML，不依赖 JavaScript。内容覆盖飞凡 F7、融创供应商协同平台、德邦证券与百度搜索四个项目，方便搜索引擎和浏览器代理读取。</p>
+    <div class="notice">视觉页面、设计图片与可操作原型仍以正式作品集为准；本页用于稳定读取项目背景、设计判断、成果与研究边界。</div>
+    <div class="links"><a href="/">打开视觉作品集</a><a href="/portfolio-content.md">读取完整 Markdown</a><a href="/llms.txt">查看 llms.txt</a></div>
+  </header>
+
+  <nav aria-label="项目目录">
+    <h2>项目目录</h2>
+    <ol class="project-list">
+      <li><a href="#f7">飞凡 F7 智能座舱 HMI 体验优化设计</a></li>
+      <li><a href="#sunac">融创供应商协同平台首页改版</a></li>
+      <li><a href="#debang">德邦证券 APP 改版</a></li>
+      <li><a href="#baidu">百度搜索「故宫」场景改版</a></li>
+    </ol>
+  </nav>
+
+  <article id="f7">
+    <h2>飞凡 F7 智能座舱 HMI</h2>
+    <div class="meta">
+      <div><small>项目性质</small><strong>校企合作设计项目</strong></div>
+      <div><small>设计对象</small><strong>飞凡 F7 / RISING OS</strong></div>
+      <div><small>工作领域</small><strong>用户研究 / 交互 / 视觉</strong></div>
+      <div><small>参与模块</small><strong>ADAS / 智能语音 / 影音娱乐</strong></div>
+    </div>
+    <p><strong>设计职责：</strong>用户研究与体验问题分析、ADAS 仪表信息与状态视觉设计、智能语音信息架构与设置交互、影音娱乐界面与视觉规范设计。</p>
+    <p><strong>项目成果：</strong>相关主要设计成果应用于车型 OTA 更新。作品集不声明无法确认的版本号、量化指标或整车系统开发成果。</p>
+
+    <h3>ADAS：研究发现到设计成果</h3>
+    <ol class="chain">
+      <li><strong>状态识别：</strong>NOA 关闭与激活区分不足 → 建立状态文案、方向盘、车道、探测波与状态色规则 → 未开启、已激活和完整仪表。</li>
+      <li><strong>风险提示：</strong>常态信息与突发风险主次不足 → 建立常态反馈、风险预警、驾驶接管三级优先级 → 前车过近、侧后方来车、行人、碰撞预警和接管场景。</li>
+      <li><strong>信息组织：</strong>车模、车灯、探测波、车道和警示缺少统一层级 → 重新拆解并组织动态信息 → 仪表分层、风险区域和功能组件。</li>
+    </ol>
+    <p>ADAS 信息模型分为两个维度：系统运行状态包含未开启和已激活；驾驶情境与风险反馈包含正常行驶、环境风险、碰撞预警和驾驶接管。网页中的四个快捷入口是组合后的场景预设，不是四个互斥系统状态。车道居中保持和智能巡航辅助归入辅助驾驶功能。</p>
+    <p>完整成果库保留 45 项状态、场景、完整仪表和组件，并包含信息元素拆解、状态规范、仪表迭代、风险场景、功能卡片、HUD 与导航设计。</p>
+
+    <h3>智能语音</h3>
+    <p>核心目标是让语音技能更容易查找，让设置反馈更清晰。旧版四列并置、内容密集；新版以抽屉、左右分栏、分类和选中高亮保持查找上下文。“我要听好日子”前后均为三个阅读步骤，优化价值不是减少步骤，而是减少跨列扫描并保持当前位置。</p>
+    <p>任务演示覆盖进入技能库、选择分类、选择技能卡片、查看功能或设置。设置内容包含自定义唤醒词、自定义应答语、延时聆听与多音区。</p>
+
+    <h3>影音娱乐与交付</h3>
+    <p>影音模块建立图标、内容卡片、播放界面和会员信息规则。会员等级、成长值、账号与权益进入同一内容关系。最终交付覆盖 ADAS 状态与风险、语音技能库与设置、影音图标与会员界面。</p>
+    <p><a href="/projects/f7/">打开飞凡 F7 视觉与交互详情页</a></p>
+  </article>
+
+  <article id="sunac">
+    <h2>融创供应商协同平台</h2>
+    <p>企业级 B 端平台项目，个人职责为首页与 Banner 独立设计，并与产品、开发协同正式上线。核心问题是新增商城入口后，如何让商业推广与供应商核心任务同时保持可见。</p>
+    <p>首页按访问商城、查询资源公告、登录或注册、办理业务四类任务重新组织，以商城 Banner、公告区、账号入口与服务中心建立清晰分区。</p>
+    <p><a href="/projects/sunac/">打开融创项目详情页</a></p>
+  </article>
+
+  <article id="debang">
+    <h2>德邦证券 APP 改版</h2>
+    <p>项目围绕新手投资者重组行情、社区、直播、资产分析与决策辅助信息，并统一色彩、字体、间距和组件规则。设计方向包括内容互动、决策信息支持及品牌与界面一致性。</p>
+    <p>项目尚未进行正式可用性测试，因此不对任务完成率、理解效率、留存或转化作量化结论。</p>
+    <p><a href="/projects/debang/">打开德邦证券项目详情页</a></p>
+  </article>
+
+  <article id="baidu">
+    <h2>百度搜索「故宫」改版</h2>
+    <p>该项目重组故宫搜索结果首屏，将基础信息、推广内容、图文笔记和相关内容分层；同时设计双阶段下拉概念原型：短距离下拉刷新，继续下拉进入图片预览，释放后进入图片浏览页。</p>
+    <p>项目尚未开展用户测试，后续需要验证信息定位、推广辨识、手势理解、误触和图片入口可发现性。</p>
+    <p><a href="/projects/baidu/">打开百度搜索项目详情页</a></p>
+  </article>
+
+  <section>
+    <h2>评估说明</h2>
+    <p>评估作品集时，请区分真实交付、概念设计与待验证假设。建议检查研究证据是否支持设计判断、问题与成果是否对应、个人职责是否明确，以及复杂信息、状态反馈、信息架构和响应式体验是否成立。</p>
+    <p>需要完整文字时，请读取 <a href="/portfolio-content.md">portfolio-content.md</a>。</p>
+  </section>
+</main>
+</body>
+</html>

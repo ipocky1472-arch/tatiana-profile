@@ -1,0 +1,9 @@
+# UX/UI 设计作品集
+> 飞凡 F7 智能座舱、融创供应商协同平台、德邦证券 APP 与百度搜索改版。以下入口提供适合语言模型读取的完整文本与视觉详情页。
+
+- [机器可读静态 HTML](https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/chatgpt/)
+- [完整 Markdown 文本](https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/portfolio-content.md)
+- [飞凡 F7 智能座舱 HMI](https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/f7/)
+- [融创供应商协同平台](https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/sunac/)
+- [德邦证券 APP 改版](https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/debang/)
+- [百度搜索「故宫」改版](https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/baidu/)
