@@ -96,3 +96,27 @@
 .ff7-case .ff7-evidence-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}.ff7-case .ff7-evidence-thumbs .ff7-evidence-thumb{margin:0}.ff7-case .ff7-evidence-thumbs img{aspect-ratio:16/10}.ff7-case .ff7-state-layer{pointer-events:none}
 .ff7-case .ff7-voice-product-content.is-intro{min-height:420px}.ff7-case .ff7-voice-product-content>p{max-width:520px;font-size:12px;line-height:1.8;color:#b7cbd9}.ff7-case .ff7-voice-enter,.ff7-case .ff7-voice-action{width:max-content;min-height:44px;margin-top:18px;padding:10px 17px;border:1px solid #a5d8fa;background:#a5d8fa;color:#10243a;font-size:11px}.ff7-case .ff7-voice-action{margin-top:13px;background:transparent;color:#ccecff}.ff7-case .ff7-voice-product-result{margin-top:15px;padding-top:14px;border-top:1px solid #ffffff22}.ff7-case .ff7-voice-empty{margin:12px 0 0;padding:14px;border:1px dashed #7690a4;color:#c4d2dc;font-size:11px;line-height:1.7}.ff7-case .ff7-voice-categories button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:700px){.ff7-case .ff7-voice-product-content.is-intro{min-height:0}.ff7-case .ff7-voice-enter,.ff7-case .ff7-voice-action{width:100%}}
+
+/* Final semantic, in-product navigation and delivery hierarchy refinements */
+.ff7-case .ff7-voice-demo-grid{grid-template-columns:220px minmax(0,1fr)}
+.ff7-case .ff7-voice-demo-guide{align-self:start;position:sticky;top:86px;padding:20px;border-left:2px solid #8fcdff;background:#1d3042}
+.ff7-case .ff7-voice-demo-guide span{display:block;font:750 9px/1.4 system-ui;letter-spacing:.12em;color:#86c6ee}
+.ff7-case .ff7-voice-demo-guide strong{display:block;margin:13px 0 9px;font-size:16px;line-height:1.5}
+.ff7-case .ff7-voice-demo-guide p{font-size:11px;line-height:1.8;color:#b8cad7}
+.ff7-case .ff7-voice-product-nav button{flex:0 0 auto;min-height:40px;padding:9px 11px;border:0;border-left:2px solid transparent;background:transparent;color:#7890a3;text-align:left;font-size:11px}
+.ff7-case .ff7-voice-product-nav button[aria-pressed=true]{border-color:#8cd2ff;background:#76c9ff12;color:#eaf7ff}
+.ff7-case .ff7-voice-product-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.ff7-case .ff7-voice-product-skills button{min-height:68px;padding:12px 14px;border:1px solid #47647a;background:#162a3c;color:#e7f5ff;text-align:left;font-size:12px}
+.ff7-case .ff7-voice-product-skills button:hover,.ff7-case .ff7-voice-product-skills button:focus-visible{border-color:#8cd2ff;background:#21425a}
+.ff7-case .ff7-voice-product-skills span{display:block;margin-bottom:6px;font-size:8px;letter-spacing:.08em;color:#80b7d9}
+.ff7-case .ff7-voice-back{width:max-content;min-height:38px;margin:0 0 18px;padding:7px 0;border:0;background:transparent;color:#9fd7f7;font-size:11px}
+.ff7-case .ff7-delivery-showcase article{grid-template-columns:minmax(0,1.55fr) minmax(290px,.45fr)}
+.ff7-case .ff7-delivery-showcase article:nth-child(2){grid-template-columns:minmax(290px,.52fr) minmax(0,1.48fr)}
+.ff7-case .ff7-delivery-showcase article:nth-child(2)>.ff7-delivery-media{order:2}
+.ff7-case .ff7-delivery-showcase article:nth-child(2)>div:last-child{order:1}
+.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media.is-pair{grid-template-columns:.68fr 1.32fr}
+.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media button{min-height:390px}
+.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media img{max-height:520px}
+.ff7-case .ff7-delivery-showcase article:nth-child(3) .ff7-delivery-media.is-pair{grid-template-columns:1.15fr .85fr}
+@media(max-width:900px){.ff7-case .ff7-delivery-showcase article,.ff7-case .ff7-delivery-showcase article:nth-child(2){grid-template-columns:1fr}.ff7-case .ff7-delivery-showcase article:nth-child(2)>.ff7-delivery-media,.ff7-case .ff7-delivery-showcase article:nth-child(2)>div:last-child{order:initial}.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media.is-pair{grid-template-columns:1fr 1.25fr}.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media button{min-height:270px}}
+@media(max-width:700px){.ff7-case .ff7-voice-demo-grid{grid-template-columns:1fr}.ff7-case .ff7-voice-demo-guide{position:static;padding:15px}.ff7-case .ff7-voice-product-nav button{border-left:0;border-bottom:2px solid transparent}.ff7-case .ff7-voice-product-nav button[aria-pressed=true]{border-bottom-color:#8cd2ff}.ff7-case .ff7-voice-product-skills{grid-template-columns:1fr}.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media.is-pair{grid-template-columns:.78fr 1.22fr}.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media button{min-height:185px}}

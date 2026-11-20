@@ -43,21 +43,21 @@ window.FF7_CASE = Object.freeze({
       regions: ['status', 'risk'],
       description: '风险对象、红色道路区域与短文案共同抬高提示优先级，并明确风险来自车辆左后方。'
     },
-    takeover: {
-      label: '驾驶接管',
-      risk: '最高优先级',
+    steering: {
+      label: '方向盘操作提醒',
+      risk: '驾驶员注意提醒',
       image: '/projects/f7/assets/original-frames/adas-1-9645.jpg',
-      alt: '驾驶接管提醒的完整仪表界面',
+      alt: '请轻转方向盘并注意路况的完整仪表界面',
       focus: 'alert',
       regions: ['status', 'road', 'risk'],
-      description: '接管提示占据更高信息层级，直接说明方向盘操作与驾驶责任，推动驾驶者重新接管车辆。'
+      description: '系统仍保持辅助驾驶，通过“请轻转方向盘”与“注意观察路况”提醒驾驶者操作方向盘并保持注意；画面明确说明辅助驾驶功能不会退出。'
     }
   },
   presets: {
     off: {state: 'off', scene: 'normal', label: '未开启'},
     active: {state: 'active', scene: 'normal', label: '已激活'},
     risk: {state: 'active', scene: 'collision', label: '风险预警'},
-    takeover: {state: 'active', scene: 'takeover', label: '接管提醒'}
+    steering: {state: 'active', scene: 'steering', label: '方向盘提醒'}
   },
   voice: {
     before: {
