@@ -24,3 +24,54 @@
 .prototype-button{min-height:38px}
 @media(max-width:700px){.breath-area{min-height:238px}.prototype-controls{margin:7px 0 8px}}
 @media(max-width:390px){.prototype-stage{min-height:642px}.phone-prototype{height:610px}}
+
+/* Figma 40:229 — high-fidelity course screen */
+.breathing-hero-card:before{display:none}
+.breathing-hero-phone{width:220px;height:468px;border:6px solid #1f201f;border-radius:34px;padding:26px 16px 16px;transform:none;box-shadow:0 24px 48px #60412d33}
+.breathing-hero-phone:before{top:4px;width:68px;height:12px;border-radius:0 0 10px 10px}
+.breathing-hero-phone .hero-stage{margin-top:21px;color:#b8b8b5}.breathing-hero-phone .hero-stage b{color:#e99f75}.breathing-hero-phone .hero-stage span{font-weight:500}
+.breathing-hero-phone .hero-ring{width:106px;margin-top:78px;box-shadow:0 0 0 13px #f9ddc9d6,0 0 0 24px #f9ddc970;font-size:14px}
+.hero-how{display:block;margin-top:93px;font:500 7px/1 system-ui;color:#545452}
+
+.prototype-stage{min-height:660px;border-radius:24px;background:#faf8f6}
+.prototype-stage:before,.prototype-stage:after{display:none}
+.phone-prototype{width:284px;height:604px;border:7px solid #202120;border-radius:38px;background:#fff;box-shadow:0 20px 32px #0000002e,0 46px 60px #0000001f;padding:19px 16px 12px;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+.phone-prototype:before{top:4px;width:72px;height:13px;border-radius:0 0 11px 11px}
+.phone-status{height:13px;margin:0 4px 10px;font-size:6.5px;font-weight:650;letter-spacing:0}
+.phone-status img{width:31px;height:auto;display:block}
+.phone-nav{grid-template-columns:28px 1fr 28px;min-height:28px;font-size:8px}
+.phone-nav button{width:28px;height:28px;display:grid;place-items:center;border:0;background:transparent;padding:7px;cursor:pointer}
+.phone-nav button img{display:block;width:13px;height:13px}.phone-nav strong{font-size:8px;font-weight:600;letter-spacing:-.01em}
+.phase-indicator{height:58px;grid-template-columns:repeat(3,1fr);gap:0;margin:8px 0 0}
+.phase-indicator:before{left:16.5%;right:16.5%;top:12px;border-top:1px dotted #dfdfdc}
+.phase-item{color:#b8b9b6;transition:color .2s ease}.phase-item.is-active{color:#eda174}
+.phase-icon{display:block;width:20px;height:20px;margin:0 auto;background:currentColor;border:0;border-radius:0;transition:none;mask-repeat:no-repeat;mask-position:center;mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:contain}
+.phase-icon.inhale{mask-image:url('/projects/breathing/assets/phase-inhale.svg');-webkit-mask-image:url('/projects/breathing/assets/phase-inhale.svg')}
+.phase-icon.hold{mask-image:url('/projects/breathing/assets/phase-hold.svg');-webkit-mask-image:url('/projects/breathing/assets/phase-hold.svg')}
+.phase-icon.exhale{mask-image:url('/projects/breathing/assets/phase-exhale.svg');-webkit-mask-image:url('/projects/breathing/assets/phase-exhale.svg')}
+.phase-item.is-active .phase-icon{background:currentColor;border:0}.phase-item b{margin-top:1px;font-size:7px;font-weight:500}.phase-item span{margin-top:0;font-size:5.5px;font-weight:400}
+.course-progress{height:38px;margin:0;text-align:center}.course-time{font-size:6.5px;color:#393a38}
+.progress-track{height:25px;margin-top:0;overflow:visible}
+.progress-track:before{left:0;right:0;top:0;height:17px;background:none;border-bottom:1px solid #efb083;border-radius:0 0 50% 50% / 0 0 100% 100%;transform:none}
+.progress-track:after{left:calc(var(--course-progress,0) * 100%);top:17px;width:5px;height:5px;background:#ed9e6c;transform:translate(-50%,-50%)}
+.breath-area{flex:0 0 242px;min-height:0;display:grid;place-items:center}
+.breath-ring{--breath-scale:.78;width:136px;aspect-ratio:1;border:0;padding:0;border-radius:50%;background:#fff;color:#333;display:grid;place-items:center;transform:scale(var(--breath-scale));box-shadow:0 0 0 20px #f9ddc9d9,0 0 0 40px #f9ddc966;will-change:transform;cursor:default;font:inherit}
+.breath-ring:not(:disabled){cursor:pointer}.breath-ring:focus-visible{outline:2px solid #e9a479;outline-offset:31px}.breath-ring:disabled{opacity:1;color:#333}
+.breath-readout{text-align:center}.breath-ring>span{display:block;font-size:7px;color:#74736f;margin:0 0 4px}.breath-ring>strong{display:block;font-size:35px;line-height:1;font-weight:400;color:#30312f}
+.breath-ring.is-idle>span{font-size:15px;font-weight:500;color:#363734;margin:0}.breath-ring.is-idle>strong{display:none}
+.breath-ring.is-complete>span{font-size:8px}.breath-ring.is-complete>strong{font-size:20px}
+.breath-instruction{height:31px;min-height:31px;padding:0 18px;font-size:6.5px;line-height:1.45;color:#beb9b5}
+.phone-how{height:31px;border:0;background:transparent;color:#545452;font:500 7px/1 system-ui;cursor:pointer;padding:0 14px;margin:0 auto}
+.prototype-controls{height:31px;display:flex;align-items:center;justify-content:center;margin:0}
+.prototype-controls[hidden],.demo-actions[hidden],[data-breath-restart][hidden]{display:none!important}
+.prototype-button{min-width:72px;min-height:0;height:24px;padding:0 15px;border-radius:999px;background:#f8d8c1;color:#fff;font-size:7px;font-weight:600}
+.prototype-button:hover,.prototype-button:focus-visible{background:#efb68f;outline:2px solid #efb68f55;outline-offset:2px}
+.prototype-home{width:92px;height:3px;background:#232423;margin:7px auto 0}
+.demo-actions button{min-height:44px}.demo-actions button:only-child{max-width:100%}
+
+@media(max-width:700px){.prototype-stage{min-height:650px}.phone-prototype{width:284px;height:604px;padding:19px 16px 12px}.breath-area{min-height:0;flex-basis:242px}.prototype-controls{margin:0}.progress-track:after{transform:translate(-50%,-50%)}}
+@media(max-width:390px){.prototype-stage{min-height:625px}.phone-prototype{width:276px;height:587px;padding:18px 15px 11px}.phase-indicator{height:55px}.breath-area{flex-basis:232px}.progress-track:after{transform:translate(-50%,-50%)}}
+
+.breath-instruction:empty{display:none}.breath-instruction:not(:empty){margin-top:auto}
+.phone-how{margin-top:auto}
+.prototype-home{flex:0 0 auto}

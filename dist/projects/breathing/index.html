@@ -32,38 +32,39 @@
           <div class="breathing-tags"><span>UI MOTION DESIGN</span><span>MICRO-INTERACTION</span><span>4–7–8 BREATHING</span></div>
         </div>
         <div class="breathing-hero-card" aria-hidden="true">
-          <div class="breathing-hero-phone"><small>4–7–8 breathing method</small><div class="hero-stage"><span>吸气<br>4s</span><span>屏息<br>7s</span><b>呼气<br>8s</b></div><div class="hero-ring">5</div></div>
+          <div class="breathing-hero-phone"><small>4–7–8 breathing method</small><div class="hero-stage"><b>吸气<br>4s</b><span>屏息<br>7s</span><span>呼气<br>8s</span></div><div class="hero-ring">START</div><span class="hero-how">How to do ›</span></div>
         </div>
       </div>
     </section>
 
     <section class="breathing-demo-section" aria-labelledby="prototype-title">
       <div class="breathing-wrap">
-        <div class="breathing-section-head"><span>01 / INTERACTIVE PROTOTYPE</span><div><h2 id="prototype-title">用连续变化，呈现一次完整呼吸。</h2><p>点击开始后，圆环依次经历 4 秒扩大、7 秒保持与 8 秒缩小；阶段指示、数字倒计时和课程进度同步更新。</p></div></div>
+        <div class="breathing-section-head"><span>01 / INTERACTIVE PROTOTYPE</span><div><h2 id="prototype-title">用连续变化，呈现四轮完整呼吸。</h2><p>完整课程为 01:16，由四轮 19 秒呼吸组成。每轮依次经历 4 秒吸气、7 秒屏息与 8 秒呼气，圆环、阶段指示、倒计时和课程进度沿同一时间轴更新。</p></div></div>
         <div class="breathing-demo-grid">
           <div class="prototype-stage">
             <div class="phone-prototype" data-breathing-prototype>
-              <div class="phone-status"><span>9:41</span><span>● ● 100%</span></div>
-              <div class="phone-nav"><button type="button" aria-label="返回上一页">‹</button><strong>4–7–8 breathing method</strong><span aria-hidden="true">⌁</span></div>
+              <div class="phone-status"><span>9:41</span><img src="/projects/breathing/assets/status-icons.svg" alt=""></div>
+              <div class="phone-nav"><button type="button" aria-label="返回上一页"><img src="/projects/breathing/assets/chevron-left.svg" alt=""></button><strong>4–7–8 breathing method</strong><button type="button" aria-label="课程声音"><img src="/projects/breathing/assets/volume-2.svg" alt=""></button></div>
               <div class="phase-indicator" aria-label="呼吸阶段">
-                <div class="phase-item is-active" data-phase="inhale"><div class="phase-icon">◡</div><b>4s</b><span>Inhale</span></div>
-                <div class="phase-item" data-phase="hold"><div class="phase-icon">━</div><b>7s</b><span>Hold</span></div>
-                <div class="phase-item" data-phase="exhale"><div class="phase-icon">⌢</div><b>8s</b><span>Exhale</span></div>
+                <div class="phase-item is-active" data-phase="inhale"><span class="phase-icon inhale" aria-hidden="true"></span><b>4s</b><span>Inhale</span></div>
+                <div class="phase-item" data-phase="hold"><span class="phase-icon hold" aria-hidden="true"></span><b>7s</b><span>Hold</span></div>
+                <div class="phase-item" data-phase="exhale"><span class="phase-icon exhale" aria-hidden="true"></span><b>8s</b><span>Exhale</span></div>
               </div>
-              <div class="course-progress" role="progressbar" aria-label="4–7–8 呼吸课程进度" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0"><span class="course-time" data-breath-time>00:00/00:19</span><div class="progress-track"></div></div>
-              <div class="breath-area"><div class="breath-ring"><div class="breath-readout"><span data-breath-label>吸气</span><strong data-breath-count>4</strong></div></div></div>
-              <p class="breath-instruction" data-breath-instruction aria-live="polite">通过鼻腔缓慢吸气，让圆环平稳扩大。</p>
-              <div class="prototype-controls"><button class="prototype-button" type="button" data-breath-toggle>开始</button><button class="prototype-button secondary" type="button" data-breath-restart>重新开始</button></div>
+              <div class="course-progress" role="progressbar" aria-label="4–7–8 呼吸课程进度" aria-valuemin="0" aria-valuemax="76" aria-valuenow="0"><span class="course-time" data-breath-time>00:00/01:16</span><div class="progress-track"></div></div>
+              <div class="breath-area"><button class="breath-ring is-idle" type="button" data-breath-start aria-label="开始 4–7–8 呼吸课程"><span data-breath-label>START</span><strong data-breath-count aria-hidden="true"></strong></button></div>
+              <p class="breath-instruction" data-breath-instruction aria-live="polite"></p>
+              <button class="phone-how" type="button" data-phone-how>How to do <span aria-hidden="true">›</span></button>
+              <div class="prototype-controls" data-phone-controls hidden><button class="prototype-button" type="button" data-breath-toggle>Pause</button></div>
               <div class="prototype-home"></div>
             </div>
           </div>
           <div class="demo-copy">
             <p class="breathing-kicker">LIVE DEMO</p>
             <h3>跟随阶段，而不是切换三张静态图。</h3>
-            <p>原有界面结构保持不变，圆环、文字与进度以同一时间轴更新。暂停后保留当前位置，继续时从当前秒数恢复。</p>
-            <div class="demo-status" aria-live="polite"><span>当前状态</span><strong data-demo-phase>准备开始</strong><p data-demo-copy>点击开始，体验一个 19 秒的网页演示周期。</p></div>
-            <div class="demo-actions"><button type="button" data-breath-toggle>开始 / 暂停</button><button type="button" data-breath-restart>重新开始</button></div>
-            <p class="demo-note">网页演示以单个 19 秒周期呈现动效规则；课程轮次与完成机制不作为原产品事实说明。</p>
+            <p>手机内部界面遵循原始画板比例与视觉层级。暂停后时间、圆环和总进度同时停止；继续后从同一位置恢复，完成四轮后才进入结束状态。</p>
+            <div class="demo-status" aria-live="polite"><span>当前状态</span><strong data-demo-phase>准备开始</strong><p data-demo-copy>点击手机中央的 START，开始 76 秒完整课程。</p></div>
+            <div class="demo-actions" data-demo-actions><button type="button" data-external-toggle>开始课程</button><button type="button" data-breath-restart hidden>重新开始</button></div>
+            <p class="demo-note">完整课程按 4 ×（4 秒吸气 + 7 秒屏息 + 8 秒呼气）运行，总时长 01:16。</p>
           </div>
         </div>
       </div>
