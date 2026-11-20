@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="睡眠 APP 4-7-8 呼吸课程设计：以连续圆环缩放、阶段指示与倒计时呈现呼吸节奏的 UI Motion Design 项目。">
+  <title>睡眠 APP 呼吸课程设计 — UX/UI Portfolio</title>
+  <link rel="canonical" href="https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/breathing/">
+  <link rel="stylesheet" href="/shared/nav.css">
+  <link rel="stylesheet" href="/shared/breathing.css">
+  <script src="/shared/portfolio.js" defer></script>
+  <script src="/shared/breathing.js" defer></script>
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="alternate" type="text/markdown" href="/portfolio-content.md" title="作品集机器可读文本">
+</head>
+<body class="portfolio-case breathing-page">
+  <a class="portfolio-skip" href="#breathing-main">跳转到正文</a>
+  <header class="portfolio-header" id="portfolio-header">
+    <div class="portfolio-header-inner">
+      <a class="portfolio-mark" href="/" aria-label="返回作品集首页"><span class="portfolio-mark-symbol">UX<span>.</span></span><span class="portfolio-mark-caption">SELECTED WORKS<br>2023 — 2026</span></a>
+      <nav class="portfolio-links" id="portfolio-links" aria-label="作品集导航"><a href="/">首页</a><a href="/projects/f7/">飞凡 F7</a><a href="/projects/sunac/">融创平台</a><a href="/projects/debang/">德邦证券</a><a href="/projects/baidu/">百度搜索</a><a href="/projects/breathing/" aria-current="page">动效探索</a></nav>
+      <button class="portfolio-menu" id="portfolio-menu" type="button" aria-expanded="false" aria-controls="portfolio-links" aria-label="打开作品集导航"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="breathing-main">
+    <section class="breathing-hero">
+      <div class="breathing-wrap breathing-hero-grid">
+        <div class="breathing-hero-copy">
+          <p class="breathing-kicker">MOTION &amp; INTERACTION EXPLORATION</p>
+          <h1>睡眠 APP<br><span>呼吸课程设计</span></h1>
+          <p>围绕 4–7–8 呼吸节奏，将圆环尺寸、阶段高亮、倒计时与课程进度组织为连续反馈，让用户在低干扰界面中跟随节奏完成练习。</p>
+          <div class="breathing-tags"><span>UI MOTION DESIGN</span><span>MICRO-INTERACTION</span><span>4–7–8 BREATHING</span></div>
+        </div>
+        <div class="breathing-hero-card" aria-hidden="true">
+          <div class="breathing-hero-phone"><small>4–7–8 breathing method</small><div class="hero-stage"><span>吸气<br>4s</span><span>屏息<br>7s</span><b>呼气<br>8s</b></div><div class="hero-ring">5</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="breathing-demo-section" aria-labelledby="prototype-title">
+      <div class="breathing-wrap">
+        <div class="breathing-section-head"><span>01 / INTERACTIVE PROTOTYPE</span><div><h2 id="prototype-title">用连续变化，呈现一次完整呼吸。</h2><p>点击开始后，圆环依次经历 4 秒扩大、7 秒保持与 8 秒缩小；阶段指示、数字倒计时和课程进度同步更新。</p></div></div>
+        <div class="breathing-demo-grid">
+          <div class="prototype-stage">
+            <div class="phone-prototype" data-breathing-prototype>
+              <div class="phone-status"><span>9:41</span><span>● ● 100%</span></div>
+              <div class="phone-nav"><button type="button" aria-label="返回上一页">‹</button><strong>4–7–8 breathing method</strong><span aria-hidden="true">⌁</span></div>
+              <div class="phase-indicator" aria-label="呼吸阶段">
+                <div class="phase-item is-active" data-phase="inhale"><div class="phase-icon">◡</div><b>4s</b><span>Inhale</span></div>
+                <div class="phase-item" data-phase="hold"><div class="phase-icon">━</div><b>7s</b><span>Hold</span></div>
+                <div class="phase-item" data-phase="exhale"><div class="phase-icon">⌢</div><b>8s</b><span>Exhale</span></div>
+              </div>
+              <div class="course-progress" role="progressbar" aria-label="4–7–8 呼吸课程进度" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0"><span class="course-time" data-breath-time>00:00/00:19</span><div class="progress-track"></div></div>
+              <div class="breath-area"><div class="breath-ring"><div class="breath-readout"><span data-breath-label>吸气</span><strong data-breath-count>4</strong></div></div></div>
+              <p class="breath-instruction" data-breath-instruction aria-live="polite">通过鼻腔缓慢吸气，让圆环平稳扩大。</p>
+              <div class="prototype-controls"><button class="prototype-button" type="button" data-breath-toggle>开始</button><button class="prototype-button secondary" type="button" data-breath-restart>重新开始</button></div>
+              <div class="prototype-home"></div>
+            </div>
+          </div>
+          <div class="demo-copy">
+            <p class="breathing-kicker">LIVE DEMO</p>
+            <h3>跟随阶段，而不是切换三张静态图。</h3>
+            <p>原有界面结构保持不变，圆环、文字与进度以同一时间轴更新。暂停后保留当前位置，继续时从当前秒数恢复。</p>
+            <div class="demo-status" aria-live="polite"><span>当前状态</span><strong data-demo-phase>准备开始</strong><p data-demo-copy>点击开始，体验一个 19 秒的网页演示周期。</p></div>
+            <div class="demo-actions"><button type="button" data-breath-toggle>开始 / 暂停</button><button type="button" data-breath-restart>重新开始</button></div>
+            <p class="demo-note">网页演示以单个 19 秒周期呈现动效规则；课程轮次与完成机制不作为原产品事实说明。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="breathing-rules" aria-labelledby="rules-title">
+      <div class="breathing-wrap breathing-rules-grid">
+        <div class="breathing-rules-copy"><p class="breathing-kicker">02 / MOTION RULES</p><h2 id="rules-title">柔和扩张、稳定保持、缓慢回落。</h2><p>动作指示跟随时间推进。浅橙色降低视觉刺激，同心圆的尺度变化承担主要节奏提示，文字与数字只补充当前阶段。</p><span class="breathing-color"># F9DDC9</span></div>
+        <div class="rule-list">
+          <article class="rule-card"><span>INHALE · 4S</span><div class="rule-ring"></div><h3>吸气扩大</h3><p>圆环从较小尺度连续扩张，建立吸气节奏。</p></article>
+          <article class="rule-card"><span>HOLD · 7S</span><div class="rule-ring"></div><h3>屏息保持</h3><p>尺度保持稳定，阶段高亮与倒计时继续推进。</p></article>
+          <article class="rule-card"><span>EXHALE · 8S</span><div class="rule-ring"></div><h3>呼气缩小</h3><p>圆环缓慢收回，呼气时长通过连续变化被感知。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="breathing-attribution"><div class="breathing-wrap attribution-grid"><span>03 / PROJECT NOTE</span><div><p>项目聚焦睡眠 APP 呼吸课程的界面与动效表达。网页原型依据静态界面和动效说明，将圆环缩放、阶段切换与倒计时实现为可操作的时间驱动演示。</p><small>Figma 历史署名：张耀中—设计（2022）。源文件中的“影笑科技测试”为历史测试标记，本页不据此声明客户关系、商业上线或测试成果。</small></div></div></section>
+  </main>
+  <footer class="breathing-footer"><div class="breathing-wrap"><span>UI MOTION DESIGN</span><span>4–7–8 BREATHING COURSE</span></div></footer>
+</body>
+</html>
