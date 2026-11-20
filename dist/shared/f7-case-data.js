@@ -4,12 +4,14 @@ window.FF7_CASE = Object.freeze({
       label: '未开启',
       image: '/projects/f7/assets/adas/cluster-off.png',
       alt: '辅助驾驶未开启状态的完整仪表界面',
+      regions: ['status', 'road'],
       description: '状态文案与灰色方向盘图标共同确认辅助驾驶关闭；速度、导航和车辆信息仍保持稳定位置。'
     },
     active: {
       label: '已激活',
       image: '/projects/f7/assets/adas/cluster-active.png',
       alt: '辅助驾驶已激活状态的完整仪表界面',
+      regions: ['status', 'road'],
       description: '激活后，车道、探测波和状态色进入工作态，使驾驶者能够确认系统是否正在提供辅助。'
     }
   },
@@ -20,6 +22,7 @@ window.FF7_CASE = Object.freeze({
       image: '/projects/f7/assets/adas/cluster-active.png',
       alt: '辅助驾驶已激活的正常行驶仪表界面',
       focus: 'status',
+      regions: ['status', 'road'],
       description: '系统处于已激活状态，车道、主车与探测范围持续可见，不抬高额外风险信息。'
     },
     environment: {
@@ -28,6 +31,7 @@ window.FF7_CASE = Object.freeze({
       image: '/projects/f7/assets/original-frames/adas-1-9849.jpg',
       alt: '车道识别与驾驶操作提醒的完整仪表界面',
       focus: 'road',
+      regions: ['road', 'context'],
       description: '道路与车辆变化进入关注层级，提示区域强调需要观察的环境方向，同时保留完整驾驶上下文。'
     },
     collision: {
@@ -36,6 +40,7 @@ window.FF7_CASE = Object.freeze({
       image: '/projects/f7/assets/adas/cluster-takeover.png',
       alt: '侧后方来车碰撞风险预警的完整仪表界面',
       focus: 'left',
+      regions: ['status', 'risk'],
       description: '风险对象、红色道路区域与短文案共同抬高提示优先级，并明确风险来自车辆左后方。'
     },
     takeover: {
@@ -44,6 +49,7 @@ window.FF7_CASE = Object.freeze({
       image: '/projects/f7/assets/original-frames/adas-1-9645.jpg',
       alt: '驾驶接管提醒的完整仪表界面',
       focus: 'alert',
+      regions: ['status', 'road', 'risk'],
       description: '接管提示占据更高信息层级，直接说明方向盘操作与驾驶责任，推动驾驶者重新接管车辆。'
     }
   },

@@ -34,11 +34,13 @@
   const presetButtons = [...document.querySelectorAll('.ff7-preset-tabs button')];
   const statePanel = document.getElementById('ff7-state-panel');
   const stateImage = document.getElementById('ff7-state-image');
-  const nextStateImage = document.getElementById('ff7-state-next-image');
+  const stateLayers = [...document.querySelectorAll('.ff7-state-layer')];
   const stateZoom = statePanel?.querySelector('[data-zoom]');
   const focus = statePanel?.querySelector('.ff7-state-focus');
   let currentState = 'off';
   let currentScene = 'normal';
+  let stateSwapTimer = 0;
+  let stateTransitionId = 0;
   function markTabs(buttons, key, dataKey) {
     buttons.forEach(button => {
       const selected = button.dataset[dataKey] === key;
@@ -47,11 +49,13 @@
     });
   }
   function renderState() {
-    if (!statePanel || !stateImage || !nextStateImage || !stateZoom) return;
+    if (!statePanel || !stateImage || !stateLayers.length || !stateZoom) return;
     const isOff = currentState === 'off';
     const scene = isOff ? data.scenes.normal : data.scenes[currentScene];
     const state = data.systemStates[currentState];
     const item = isOff ? state : scene;
+    const transitionId = ++stateTransitionId;
+    window.clearTimeout(stateSwapTimer);
     markTabs(systemButtons, currentState, 'system');
     markTabs(sceneButtons, currentScene, 'scene');
     sceneButtons.forEach(button => {
@@ -64,17 +68,27 @@
       button.setAttribute('aria-pressed', String(preset.state === currentState && preset.scene === currentScene));
     });
     const apply = () => {
+      if (transitionId !== stateTransitionId) return;
       stateImage.src = item.image;
       stateImage.alt = item.alt;
-      nextStateImage.classList.remove('is-entering');
-      nextStateImage.removeAttribute('src');
+      stateLayers.forEach(layer => {
+        layer.classList.remove('is-entering');
+        layer.removeAttribute('src');
+      });
     };
     if (stateImage.src.endsWith(item.image) || reduceMotion.matches) apply();
     else {
-      nextStateImage.src = item.image;
-      nextStateImage.alt = item.alt;
-      requestAnimationFrame(() => nextStateImage.classList.add('is-entering'));
-      window.setTimeout(apply, 320);
+      const regions = new Set(item.regions || ['status', 'road', 'risk', 'context']);
+      stateLayers.forEach(layer => {
+        const region = [...layer.classList].find(name => name.startsWith('ff7-state-layer-'))?.replace('ff7-state-layer-', '');
+        layer.classList.remove('is-entering');
+        layer.removeAttribute('src');
+        if (regions.has(region)) layer.src = item.image;
+      });
+      requestAnimationFrame(() => stateLayers.forEach(layer => {
+        if (layer.hasAttribute('src')) layer.classList.add('is-entering');
+      }));
+      stateSwapTimer = window.setTimeout(apply, 360);
     }
     stateZoom.dataset.zoom = item.image;
     stateZoom.dataset.alt = item.alt;
