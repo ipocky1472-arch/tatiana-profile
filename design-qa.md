@@ -60,6 +60,18 @@ The original PNG is the rendered screen itself. The fixed status bar, top naviga
 - P2: the dynamic ring mask left a gap in the source curve, and the inner/outer ring boundary produced a white seam.
 - Fix: moved the mask below the curve and changed the seam to a source-colored boundary. The information badge is now an exact transparent crop from the source asset.
 
+### Pass 3 — central readout typography
+
+- Source visual truth: `C:/Users/86131/AppData/Local/Temp/codex-clipboard-0efee29f-f661-449c-a0f3-d07a235c9d7f.png` (432 × 300 px).
+- Browser-rendered implementation: `../../outputs/breathing-readout-one-digit.png` (432 × 300 px).
+- Focused same-size comparison: `../../outputs/breathing-readout-reference-comparison.png`.
+- Two-digit stability evidence: `../../outputs/breathing-readout-two-digits.png`.
+- Viewport: 1440 × 1000 CSS px; phone screen 318 px wide; focused crop rendered at 432 × 300 px.
+- P2 found: phase title and countdown were undersized relative to the inner circle; title/icon and number needed independent, stable centering.
+- Fix: title 11 px → 14 px; countdown 40 px → 54 px; vertical gap 5 px → 10 px; title and source icon use one centered inline-flex group; countdown uses a centered fixed `2ch` width with tabular lining numbers.
+- Post-fix evidence: title-group center, one-digit center, and two-digit center are each within 0.008 CSS px of the ring center. One- and two-digit widths are both 60.0625 CSS px. Browser console errors: none.
+- Required fidelity surfaces: typography and spacing now match the reference proportions; ring colors, geometry, source image quality, and copy remain unchanged.
+
 ### Remaining source constraints
 
 - P3: the supplied Figma context exposes full-screen initial, active, and exhale raster assets, but no separate full-screen Hold raster. The Hold phase strip is derived from the same source pixels, with only its active/inactive colors changed.
