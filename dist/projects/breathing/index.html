@@ -32,7 +32,7 @@
           <div class="breathing-tags"><span>UI MOTION DESIGN</span><span>MICRO-INTERACTION</span><span>4–7–8 BREATHING</span></div>
         </div>
         <div class="breathing-hero-card" aria-hidden="true">
-          <div class="breathing-hero-phone"><small>4–7–8 breathing method</small><div class="hero-stage"><b>吸气<br>4s</b><span>屏息<br>7s</span><span>呼气<br>8s</span></div><div class="hero-ring">START</div><span class="hero-how">How to do ›</span></div>
+          <div class="breathing-hero-phone"><img src="/projects/breathing/assets/figma-original-initial.png" alt=""></div>
         </div>
       </div>
     </section>
@@ -43,19 +43,24 @@
         <div class="breathing-demo-grid">
           <div class="prototype-stage">
             <div class="phone-prototype" data-breathing-prototype>
-              <div class="phone-status"><span>9:41</span><img src="/projects/breathing/assets/status-icons.svg" alt=""></div>
-              <div class="phone-nav"><button type="button" aria-label="返回上一页"><img src="/projects/breathing/assets/chevron-left.svg" alt=""></button><strong>4–7–8 breathing method</strong><button type="button" aria-label="课程声音"><img src="/projects/breathing/assets/volume-2.svg" alt=""></button></div>
-              <div class="phase-indicator" aria-label="呼吸阶段">
-                <div class="phase-item is-active" data-phase="inhale"><span class="phase-icon inhale" aria-hidden="true"></span><b>4s</b><span>Inhale</span></div>
-                <div class="phase-item" data-phase="hold"><span class="phase-icon hold" aria-hidden="true"></span><b>7s</b><span>Hold</span></div>
-                <div class="phase-item" data-phase="exhale"><span class="phase-icon exhale" aria-hidden="true"></span><b>8s</b><span>Exhale</span></div>
+              <div class="source-screen" data-source-screen>
+                <img class="source-ui-base" src="/projects/breathing/assets/figma-original-initial.png" width="1125" height="2355" alt="4–7–8 呼吸课程原始界面">
+                <img class="source-ui-phase" data-source-phase src="/projects/breathing/assets/figma-original-active.png" width="1125" height="2355" alt="" hidden>
+                <button class="source-start-hit" type="button" data-breath-start aria-label="开始 4–7–8 呼吸课程"></button>
+                <div class="source-progress" data-source-progress role="progressbar" aria-label="4–7–8 呼吸课程进度" aria-valuemin="0" aria-valuemax="76" aria-valuenow="0" hidden>
+                  <span class="source-time" data-breath-time>00:00/01:16</span>
+                  <div class="source-curve"><span class="source-curve-fill"></span><i class="source-progress-dot"></i></div>
+                </div>
+                <div class="source-ring-stage" data-source-ring-stage hidden>
+                  <div class="source-ring-halo"></div>
+                  <div class="source-ring-core"></div>
+                  <div class="source-ring-readout"><span data-breath-label>Inhale</span><strong data-breath-count>4</strong></div>
+                </div>
+                <div class="source-bottom-dynamic" data-source-bottom hidden>
+                  <p data-breath-instruction aria-live="polite"></p>
+                  <button type="button" data-breath-toggle>Pause</button>
+                </div>
               </div>
-              <div class="course-progress" role="progressbar" aria-label="4–7–8 呼吸课程进度" aria-valuemin="0" aria-valuemax="76" aria-valuenow="0"><span class="course-time" data-breath-time>00:00/01:16</span><div class="progress-track"></div></div>
-              <div class="breath-area"><button class="breath-ring is-idle" type="button" data-breath-start aria-label="开始 4–7–8 呼吸课程"><span data-breath-label>START</span><strong data-breath-count aria-hidden="true"></strong></button></div>
-              <p class="breath-instruction" data-breath-instruction aria-live="polite"></p>
-              <button class="phone-how" type="button" data-phone-how>How to do <span aria-hidden="true">›</span></button>
-              <div class="prototype-controls" data-phone-controls hidden><button class="prototype-button" type="button" data-breath-toggle>Pause</button></div>
-              <div class="prototype-home"></div>
             </div>
           </div>
           <div class="demo-copy">

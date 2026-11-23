@@ -75,3 +75,52 @@
 .breath-instruction:empty{display:none}.breath-instruction:not(:empty){margin-top:auto}
 .phone-how{margin-top:auto}
 .prototype-home{flex:0 0 auto}
+
+/* Visual fidelity restoration: the 1125 × 2355 Figma PNG is the screen truth. */
+.breathing-hero-card{height:480px}
+.breathing-hero-phone{width:224px;height:auto;aspect-ratio:auto;padding:6px;border:0;border-radius:38px;background:#171817;overflow:hidden;box-shadow:0 25px 48px #60412d33}
+.breathing-hero-phone:before{display:none}
+.breathing-hero-phone img{display:block;width:100%;height:auto;aspect-ratio:1125/2355;object-fit:cover;border-radius:31px;background:#fff}
+
+.prototype-stage{min-height:730px;background:#faf8f6}
+.phone-prototype{width:min(332px,calc(100vw - 76px));height:auto;padding:7px;border:0;border-radius:38px;background:#181918;box-shadow:0 22px 34px #0000002e,0 48px 62px #00000020;display:block;overflow:visible;color:#333}
+.phone-prototype:before{display:none}
+.source-screen{position:relative;width:100%;aspect-ratio:1125/2355;border-radius:31px;overflow:hidden;background:#fff;isolation:isolate;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.source-ui-base,.source-ui-phase{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.source-ui-base{z-index:0}
+.source-ui-phase{z-index:1;clip-path:inset(11.4% 0 75.6% 0)}
+.source-ui-phase[hidden],.source-progress[hidden],.source-ring-stage[hidden],.source-bottom-dynamic[hidden],.source-start-hit[hidden]{display:none!important}
+.source-start-hit{position:absolute;z-index:8;left:19%;top:39%;width:62%;height:34%;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.source-start-hit:focus-visible{outline:2px solid #efb58f;outline-offset:-5px}
+
+.source-progress{position:absolute;z-index:3;left:0;right:0;top:24.5%;height:8.7%;background:#fff;--progress-percent:0%;--dot-top:10%}
+.source-time{position:absolute;z-index:3;left:0;right:0;top:31%;text-align:center;font-size:12px;line-height:1;color:#080808;font-weight:400;letter-spacing:0}
+.source-curve{position:absolute;left:6.15%;top:39%;width:87.3%;height:52%;border-bottom:1px solid #c7c7c7;border-radius:0 0 50% 50%/0 0 100% 100%}
+.source-curve-fill{position:absolute;inset:-1px;border-bottom:2px solid #f7d3ba;border-radius:0 0 50% 50%/0 0 100% 100%;clip-path:inset(0 calc(100% - var(--progress-percent)) 0 0)}
+.source-progress-dot{position:absolute;z-index:2;left:var(--progress-percent);top:var(--dot-top);width:8px;height:8px;border:1px solid #f7d3ba;border-radius:50%;background:#fff;transform:translate(-50%,-50%);font-size:0}
+
+.source-ring-stage{position:absolute;z-index:4;left:0;right:0;top:33.1%;height:42.2%;background:#fff;--halo-scale:.792}
+.source-ring-halo,.source-ring-core,.source-ring-readout{position:absolute;left:50%;top:50.8%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+.source-ring-halo{width:77.7%;background-image:url('/projects/breathing/assets/figma-original-active.png');background-repeat:no-repeat;background-size:128.72% 269.45%;background-position:50% 57.5%;transform:translate(-50%,-50%) scale(var(--halo-scale));transform-origin:center;will-change:transform}
+.source-ring-core{width:61.7%;background-image:url('/projects/breathing/assets/figma-original-initial.png');background-repeat:no-repeat;background-size:162.07% 340.32%;background-position:50% 56.64%;box-shadow:0 0 0 1px #f7decc}
+.source-ring-readout{width:39.2%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#333;text-align:center}
+.source-ring-readout span{font-size:11px;line-height:1.15;font-weight:400;margin:0 0 5px}
+.source-ring-readout span:after{content:"";display:inline-block;width:8px;aspect-ratio:1;margin-left:6px;background:url('/projects/breathing/assets/figma-info-icon.png') center/contain no-repeat;vertical-align:1px}
+.source-ring-readout strong{font-size:40px;line-height:.95;font-weight:400}
+.source-ring-stage.is-complete .source-ring-readout span{font-size:9px;color:#777}
+.source-ring-stage.is-complete .source-ring-readout span:after{display:none}
+.source-ring-stage.is-complete .source-ring-readout strong{font-size:18px;line-height:1.1;margin-top:5px}
+
+.source-bottom-dynamic{position:absolute;z-index:5;left:0;right:0;top:75.25%;bottom:4%;background:#fff;text-align:center}
+.source-bottom-dynamic p{position:absolute;left:11%;right:11%;top:6%;margin:0;color:#c9c9c9;font-size:10px;line-height:1.38;font-weight:400}
+.source-bottom-dynamic button{position:absolute;left:50%;top:59%;width:25.35%;aspect-ratio:285/104;transform:translateX(-50%);padding:0;border:0;border-radius:999px;background:#f8d8c1;color:#fff;font-size:13px;line-height:1;font-weight:400;cursor:pointer}
+.source-bottom-dynamic button:hover,.source-bottom-dynamic button:focus-visible{background:#f8d8c1;outline:2px solid #efb58f66;outline-offset:2px}
+
+@media(max-width:700px){.prototype-stage{min-height:650px}.phone-prototype{width:min(332px,calc(100vw - 76px));padding:7px}.source-ring-readout span{font-size:10px}.source-ring-readout strong{font-size:37px}.source-bottom-dynamic p{font-size:9px}.source-bottom-dynamic button{font-size:12px}}
+@media(max-width:390px){.prototype-stage{min-height:632px}.phone-prototype{width:calc(100vw - 76px);padding:7px}.source-time{font-size:11px}.source-progress-dot{width:7px;height:7px}.source-ring-readout strong{font-size:35px}}
+@media(prefers-reduced-motion:reduce){.source-ring-halo{will-change:auto}}
+
+/* Home preview also uses the original screen rather than a recreated mini UI. */
+.motion-feature-phone{width:205px;height:auto;aspect-ratio:1125/2355;padding:0;border:6px solid #181918;border-radius:34px;background:#fff url('/projects/breathing/assets/figma-original-initial.png') center/100% 100% no-repeat;overflow:hidden;box-shadow:0 24px 50px #8e664733}
+.motion-feature-phone>*{display:none!important}
+@media(max-width:700px){.motion-feature-phone{width:183px;height:auto}}

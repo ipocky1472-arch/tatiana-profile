@@ -3,24 +3,28 @@
   if(!phone)return;
 
   const phases=[
-    {key:'inhale',label:'吸气',en:'Inhale',duration:4,instruction:'通过鼻腔缓慢吸气，让圆环平稳扩大。'},
-    {key:'hold',label:'屏息',en:'Hold',duration:7,instruction:'保持呼吸，让圆环维持当前尺寸。'},
-    {key:'exhale',label:'呼气',en:'Exhale',duration:8,instruction:'通过嘴部缓慢呼气，让圆环逐渐缩小。'}
+    {key:'inhale',label:'吸气',en:'Inhale',duration:4,instruction:'The inflow of air into the lungs occurs via the respiratory airways.'},
+    {key:'hold',label:'屏息',en:'Hold',duration:7,instruction:'Hold your breath for 7 seconds.'},
+    {key:'exhale',label:'呼气',en:'Exhale',duration:8,instruction:'Exhale completely through your mouth and make a whoosh sound.'}
   ];
-  const cycleDuration=phases.reduce((sum,item)=>sum+item.duration,0);
+  const phaseAssets={
+    inhale:'/projects/breathing/assets/figma-original-active.png',
+    hold:'/projects/breathing/assets/figma-original-hold.png',
+    exhale:'/projects/breathing/assets/figma-original-exhale.png'
+  };
+  const cycleDuration=19;
   const roundCount=4;
   const total=cycleDuration*roundCount;
-  const ring=phone.querySelector('.breath-ring');
+  const phaseImage=phone.querySelector('[data-source-phase]');
+  const progress=phone.querySelector('[data-source-progress]');
+  const ringStage=phone.querySelector('[data-source-ring-stage]');
+  const bottom=phone.querySelector('[data-source-bottom]');
   const count=phone.querySelector('[data-breath-count]');
   const label=phone.querySelector('[data-breath-label]');
   const instruction=phone.querySelector('[data-breath-instruction]');
   const time=phone.querySelector('[data-breath-time]');
-  const progress=phone.querySelector('.course-progress');
-  const phoneControls=phone.querySelector('[data-phone-controls]');
-  const phoneHow=phone.querySelector('[data-phone-how]');
   const phoneToggle=phone.querySelector('[data-breath-toggle]');
   const startButton=phone.querySelector('[data-breath-start]');
-  const stageItems=[...phone.querySelectorAll('[data-phase]')];
   const externalToggle=document.querySelector('[data-external-toggle]');
   const externalRestart=document.querySelector('[data-breath-restart]');
   const demoActions=document.querySelector('[data-demo-actions]');
@@ -33,7 +37,7 @@
   let frame=0;
 
   function phaseAt(value){
-    if(value>=total)return{key:'complete',label:'完成',en:'Complete',duration:0,local:0,index:-1,round:roundCount,instruction:'四轮呼吸已完成。'};
+    if(value>=total)return{key:'complete',label:'完成',en:'Complete',duration:0,local:0,index:-1,round:roundCount,instruction:'Course completed'};
     const round=Math.floor(value/cycleDuration)+1;
     const cycle=value%cycleDuration;
     let offset=0;
@@ -57,61 +61,69 @@
     return`${String(minutes).padStart(2,'0')}:${String(remainder).padStart(2,'0')}`;
   }
 
+  function setProgress(value){
+    const normalized=Math.max(0,Math.min(1,value/total));
+    const percent=normalized*100;
+    const dotTop=100-90*Math.pow(2*normalized-1,2);
+    progress.style.setProperty('--progress-percent',`${percent.toFixed(4)}%`);
+    progress.style.setProperty('--dot-top',`${dotTop.toFixed(3)}%`);
+    progress.setAttribute('aria-valuenow',String(Math.min(total,Math.floor(value))));
+    time.textContent=`${formatClock(value)}/01:16`;
+  }
+
   function setIdleView(){
-    ring.classList.add('is-idle');
-    ring.classList.remove('is-complete');
-    ring.disabled=false;
+    phaseImage.hidden=true;
+    progress.hidden=true;
+    ringStage.hidden=true;
+    bottom.hidden=true;
+    startButton.hidden=false;
+    ringStage.classList.remove('is-complete');
     label.textContent='START';
     count.textContent='';
-    count.setAttribute('aria-hidden','true');
     instruction.textContent='';
-    phoneHow.hidden=false;
-    phoneControls.hidden=true;
-    stageItems.forEach((item,index)=>item.classList.toggle('is-active',index===0));
+    phoneToggle.textContent='Pause';
   }
 
   function setActiveView(phase){
-    ring.classList.remove('is-idle','is-complete');
-    ring.disabled=true;
+    phaseImage.src=phaseAssets[phase.key];
+    phaseImage.hidden=false;
+    progress.hidden=false;
+    ringStage.hidden=false;
+    bottom.hidden=false;
+    startButton.hidden=true;
+    ringStage.classList.remove('is-complete');
     label.textContent=phase.en;
     count.textContent=String(Math.max(1,Math.ceil(phase.duration-phase.local)));
-    count.removeAttribute('aria-hidden');
     instruction.textContent=phase.instruction;
-    phoneHow.hidden=true;
-    phoneControls.hidden=false;
     phoneToggle.textContent=mode==='paused'?'Resume':'Pause';
     phoneToggle.setAttribute('aria-label',mode==='paused'?'继续呼吸课程':'暂停呼吸课程');
-    stageItems.forEach((item,index)=>item.classList.toggle('is-active',index===phase.index));
   }
 
   function setCompleteView(){
-    ring.classList.remove('is-idle');
-    ring.classList.add('is-complete');
-    ring.disabled=true;
+    phaseImage.hidden=true;
+    progress.hidden=false;
+    ringStage.hidden=false;
+    bottom.hidden=false;
+    startButton.hidden=true;
+    ringStage.classList.add('is-complete');
     label.textContent='Complete';
     count.textContent='01:16';
-    count.removeAttribute('aria-hidden');
     instruction.textContent='Course completed';
-    phoneHow.hidden=true;
-    phoneControls.hidden=false;
     phoneToggle.textContent='Restart';
     phoneToggle.setAttribute('aria-label','重新开始呼吸课程');
-    stageItems.forEach(item=>item.classList.remove('is-active'));
   }
 
   function render(value){
     const phase=phaseAt(value);
-    let scale=.78;
-    if(phase.key==='inhale')scale=.78+.22*ease(phase.local/phase.duration);
+    let scale=.792;
+    if(phase.key==='inhale')scale=.792+.208*ease(phase.local/phase.duration);
     if(phase.key==='hold')scale=1;
-    if(phase.key==='exhale')scale=1-.22*ease(phase.local/phase.duration);
-    if(reduceMotion&&phase.key!=='complete')scale=phase.key==='hold'?1:.78;
-    if(mode==='idle'||phase.key==='complete')scale=.78;
-    ring.style.setProperty('--breath-scale',scale.toFixed(4));
-    progress.style.setProperty('--course-progress',(Math.min(value,total)/total).toFixed(5));
-    progress.setAttribute('aria-valuenow',String(Math.min(total,Math.floor(value))));
+    if(phase.key==='exhale')scale=1-.208*ease(phase.local/phase.duration);
+    if(reduceMotion&&phase.key!=='complete')scale=phase.key==='hold'?1:.792;
+    if(mode==='idle'||phase.key==='complete')scale=.792;
+    ringStage.style.setProperty('--halo-scale',scale.toFixed(4));
+    setProgress(value);
     progress.setAttribute('aria-valuetext',phase.key==='complete'?'课程完成':`第 ${phase.round} 轮，${phase.label}阶段，剩余 ${Math.max(1,Math.ceil(phase.duration-phase.local))} 秒`);
-    time.textContent=`${formatClock(value)}/01:16`;
     phone.dataset.state=mode==='idle'?'idle':phase.key;
 
     if(mode==='idle')setIdleView();
@@ -119,7 +131,7 @@
     else setActiveView(phase);
 
     externalLabel.textContent=phase.key==='complete'?'课程完成':mode==='idle'?'准备开始':`第 ${phase.round} 轮 · ${phase.label} · ${phase.en}`;
-    externalCopy.textContent=phase.key==='complete'?'四轮呼吸已完成，圆环已恢复初始尺寸。':mode==='idle'?'点击手机中央的 START，开始 76 秒完整课程。':phase.instruction;
+    externalCopy.textContent=phase.key==='complete'?'四轮呼吸已完成，圆环已恢复初始状态。':mode==='idle'?'点击原始界面中央的 START，开始 76 秒完整课程。':phase.instruction;
     externalToggle.textContent=mode==='running'?'暂停':mode==='paused'?'继续':'开始课程';
     externalToggle.setAttribute('aria-pressed',String(mode==='running'));
     demoActions.hidden=phase.key==='complete';

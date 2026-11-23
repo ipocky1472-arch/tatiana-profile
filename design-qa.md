@@ -1,54 +1,50 @@
-# Sleep breathing prototype — design QA
+# Sleep breathing prototype — visual fidelity QA
 
 ## Source of truth
 
 - Figma file: `rAsmvIDNY5bUvMB9MtTPvZ`
 - Reference frame: `40:229`
-- Initial state: `40:230`
-- Running state: `40:236`
-- Exhale state: `40:242`
-- Source captures:
-  - `../outputs/figma-breathing-initial-40-230.png`
-  - `../outputs/figma-breathing-active-40-236.png`
-  - `../outputs/figma-breathing-exhale-40-242.png`
+- Initial source asset: `dist/projects/breathing/assets/figma-original-initial.png`
+- Active source asset: `dist/projects/breathing/assets/figma-original-active.png`
+- Exhale source asset: `dist/projects/breathing/assets/figma-original-exhale.png`
+- Original source size: 1125 × 2355 px
 
-The Figma reference exposes the course screens as raster mockups. The source mockup group is approximately 128 × 272 px. The implementation recreates its structure with HTML, CSS, local SVG icons, and a time-driven JavaScript state machine; source screenshots are retained only as QA evidence and are not used as implementation assets.
+The original PNG is the rendered screen itself. The fixed status bar, top navigation, title, sound control, phase row, curve, START label, How to do area, and home indicator are not redrawn in HTML or CSS. The black phone shell is a separate presentation layer and does not alter the original screen ratio.
 
 ## Implementation under review
 
 - Page: `dist/projects/breathing/index.html`
 - Styling: `dist/shared/breathing.css`
-- Motion and timing: `dist/shared/breathing.js`
-- Local vector assets: `dist/projects/breathing/assets/`
-- Desktop phone viewport: 284 × 604 px
-- Mobile phone viewport at 390 px: 276 × 587 px
+- Time and interaction state: `dist/shared/breathing.js`
+- Dynamic overlays: phase activation, ring scale, phase/count text, elapsed/progress, Pause/Resume/Restart
+- Desktop screen viewport: 318 × 665.671875 CSS px
+- Capture scale: 3.537735849 DPR, producing 1125 × 2355 px
+- Mobile screen viewport at 390 px: 300 × 628 CSS px
+- Source and implementation aspect ratio: 1125 / 2355 = 0.477707
 
-## State coverage
+## Same-size comparison evidence
 
-- Initial: START in the resting ring; `00:00/01:16`; How to do visible.
-- Inhale: four-second continuous expansion with Inhale indicator active.
-- Hold: seven-second stable ring with Hold indicator active.
-- Exhale: eight-second continuous contraction with Exhale indicator active.
-- Complete: entered only at 76 seconds; ring returns to resting scale; one Restart action.
+- Initial implementation: `../../outputs/breathing-fidelity-static-1125x2355.png`
+- Initial reference/implementation comparison: `../../outputs/breathing-fidelity-static-comparison.png`
+- Inhale implementation: `../../outputs/breathing-fidelity-inhale-1125x2355.png`
+- Inhale reference/implementation comparison: `../../outputs/breathing-fidelity-inhale-comparison.png`
+- Hold implementation: `../../outputs/breathing-fidelity-hold-1125x2355.png`
+- Exhale implementation: `../../outputs/breathing-fidelity-exhale-1125x2355.png`
+- Exhale reference/implementation comparison: `../../outputs/breathing-fidelity-exhale-comparison.png`
 
-Browser-rendered evidence:
+## State and interaction coverage
 
-- `../outputs/breathing-v2-initial-phone.png`
-- `../outputs/breathing-v2-inhale-phone.png`
-- `../outputs/breathing-v2-hold-phone.png`
-- `../outputs/breathing-v2-exhale-phone.png`
-- `../outputs/breathing-v2-complete-phone.png`
-- `../outputs/breathing-v2-mobile-initial.png`
-
-## Interaction and responsive checks
-
-- Full course ran in real time for 76 seconds: passed.
-- Four 19-second cycles and phase boundaries: passed.
-- Pause held elapsed time, progress, and ring transform unchanged for 1.5 seconds: passed.
-- Resume continued from the paused position: passed.
-- Completion occurred only at `01:16/01:16`: passed.
-- Restart returned to the initial state: passed.
-- 390 px viewport had no page overflow: passed.
+- Initial: exact original PNG at `00:00/01:16`; dynamic overlays are hidden.
+- Inhale: four-second continuous halo expansion; Inhale source phase state active.
+- Hold: seven-second stable halo; Hold phase state active.
+- Exhale: eight-second continuous halo contraction; Exhale source phase state active.
+- Complete: entered only at 76 seconds; halo returns to the original resting scale; one Restart action.
+- Four 19-second cycles: passed.
+- Full real-time 76-second course: passed.
+- Pause held elapsed time, progress, phase, and halo transform unchanged: passed.
+- Resume continued from the same elapsed position: passed.
+- Restart returned to the exact source initial state: passed.
+- 390 px viewport had no horizontal page overflow: passed.
 - Navigation remained 62 px high: passed.
 - Browser console errors: none.
 
@@ -56,18 +52,19 @@ Browser-rendered evidence:
 
 ### Pass 1
 
-- P1: phone proportions and bezel differed from the reference.
-- P1: resting and active ring were too small.
-- P1: bottom controls and home indicator sat too high.
-- P2: status and phase symbols used text approximations.
-
-Fixes: matched the source aspect ratio, bezel and corner radius; increased ring and halo sizes; moved lower controls into the source-aligned bottom region; replaced text glyphs with local SVG assets; removed decorative stage rings that were not part of the APP UI.
+- P1: the previous HTML/CSS recreation drifted in phone proportions, typography, icons, phase alignment, curve geometry, ring construction, and lower controls.
+- Fix: replaced the recreated fixed interface with the actual 1125 × 2355 Figma PNG and retained the phone shell as an independent outer layer.
 
 ### Pass 2
 
-- No P0, P1, or P2 differences remain.
-- P3: exact proprietary glyph contours and font rasterization may vary slightly because the available Figma reference is a low-resolution raster mockup and direct Figma asset export was rate-limited.
-- The source does not define a completion screen. The added completion state uses the same ring, typography, spacing, and single pill action without introducing a new visual system.
+- P2: the dynamic ring mask left a gap in the source curve, and the inner/outer ring boundary produced a white seam.
+- Fix: moved the mask below the curve and changed the seam to a source-colored boundary. The information badge is now an exact transparent crop from the source asset.
+
+### Remaining source constraints
+
+- P3: the supplied Figma context exposes full-screen initial, active, and exhale raster assets, but no separate full-screen Hold raster. The Hold phase strip is derived from the same source pixels, with only its active/inactive colors changed.
+- P3: active and exhale reference screenshots represent different course timestamps from the live QA captures. Layout is compared at the same 1125 × 2355 canvas size; count/time differences reflect the continuously running timer.
+- P3: the independent black phone shell is visible only outside the rounded screen corners and is not part of the APP UI.
 
 ## Final result
 
