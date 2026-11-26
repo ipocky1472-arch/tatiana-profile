@@ -214,18 +214,18 @@
   function skillNav(){return `<nav class="ff7-voice-product-nav" aria-label="技能分类">${voiceExamples.map((item,i)=>`<button type="button" data-voice-category="${i}" aria-pressed="${i===activeVoiceCategory}">${esc(item.name)}</button>`).join('')}</nav>`;}
   function wireSkillNav(){voiceProduct.querySelectorAll('[data-voice-category]').forEach(button=>button.addEventListener('click',()=>renderCategoryStage(Number(button.dataset.voiceCategory))));}
   function renderVoiceIntro(){
-    voiceProduct.innerHTML=`<div class="ff7-voice-product-top"><span>技能库</span><b>任务起点</b></div><div class="ff7-voice-product-content is-intro"><small>语音技能查找</small><h4>进入技能库</h4><p>旧方案与新方案的阅读步数并未减少；改变在于如何定位分类、理解当前位置。</p><button type="button" class="ff7-voice-enter">进入技能库</button></div>`;
+    voiceProduct.innerHTML=`<div class="ff7-voice-product-top"><span>技能库</span><b>任务起点</b></div><div class="ff7-voice-product-content is-intro"><div class="ff7-voice-intro-copy"><small>语音技能查找</small><h4>进入技能库</h4><p>旧方案与新方案的阅读步数并未减少；改变在于如何定位分类、理解当前位置。</p><button type="button" class="ff7-voice-enter">进入技能库</button></div><img class="ff7-voice-asset" src="/projects/f7/assets/original/voice-card-b.png" alt="项目设计的语音技能卡片，包含音乐、天气、收藏与视频示例"></div>`;
     voiceProduct.querySelector('.ff7-voice-enter')?.addEventListener('click',renderLibraryHome);
     updateGuide('进入技能库','所有具体选择都在右侧车机界面内完成。');markSteps(0);
   }
   function renderLibraryHome(){
-    voiceProduct.innerHTML=`<div class="ff7-voice-product-top"><span>技能库</span><b>请选择分类</b></div><div class="ff7-voice-product-body">${skillNav()}<div class="ff7-voice-product-content"><small>步骤 02</small><h4>选择功能分类</h4><p>分类和后续的技能卡片共用同一个车机上下文，不需要在外部重复选择。</p></div></div>`;
+    voiceProduct.innerHTML=`<div class="ff7-voice-product-top"><span>技能库</span><b>请选择分类</b></div><div class="ff7-voice-product-body">${skillNav()}<div class="ff7-voice-product-content"><small>步骤 02</small><h4>选择功能分类</h4><p>分类和后续的技能卡片共用同一个车机上下文，不需要在外部重复选择。</p><img class="ff7-voice-asset ff7-voice-asset-inline" src="/projects/f7/assets/original/voice-card-b.png" alt="语音技能卡片设计细节"></div></div>`;
     wireSkillNav();updateGuide('选择功能分类','在车机左侧选择导航、天气、音乐与影音、车控或车辆信息。');markSteps(1);
   }
   function renderCategoryStage(index){
     activeVoiceCategory=index;
     const category=voiceExamples[index];
-    voiceProduct.innerHTML=`<div class="ff7-voice-product-top"><span>技能库</span><b>当前分类 · ${esc(category.name)}</b></div><div class="ff7-voice-product-body">${skillNav()}<div class="ff7-voice-product-content"><small>步骤 03</small><h4>选择技能卡片</h4><div class="ff7-voice-product-skills">${category.skills.map((skill,i)=>`<button type="button" data-voice-skill="${i}"><span>技能卡片</span>${esc(skill.label)}</button>`).join('')}</div></div></div>`;
+    voiceProduct.innerHTML=`<div class="ff7-voice-product-top"><span>技能库</span><b>当前分类 · ${esc(category.name)}</b></div><div class="ff7-voice-product-body">${skillNav()}<div class="ff7-voice-product-content"><small>步骤 03</small><h4>选择技能卡片</h4><img class="ff7-voice-asset ff7-voice-asset-inline" src="/projects/f7/assets/original/voice-card-b.png" alt="语音技能卡片设计示例"><div class="ff7-voice-product-skills">${category.skills.map((skill,i)=>`<button type="button" data-voice-skill="${i}"><span>技能卡片</span>${esc(skill.label)}</button>`).join('')}</div></div></div>`;
     wireSkillNav();voiceProduct.querySelectorAll('[data-voice-skill]').forEach(button=>button.addEventListener('click',()=>renderSkillStage(Number(button.dataset.voiceSkill))));
     updateGuide('选择一张技能卡片',`${category.name}已选中，技能卡片与当前分类同时可见。`);markSteps(2);
   }

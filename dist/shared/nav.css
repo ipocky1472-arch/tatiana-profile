@@ -14,4 +14,44 @@
 .portfolio-skip{position:fixed;left:12px;top:-100px;z-index:2000;background:#fff;padding:9px 14px;color:#171d22!important}.portfolio-skip:focus{top:10px}
 .portfolio-case{--portfolio-header-height:62px}.portfolio-case .portfolio-header a{color:#171d22}
 .portfolio-case #portfolio-main{position:absolute;top:0}
+.portfolio-header{background:#f8faf7dc;border-bottom-color:#ffffffa8;box-shadow:0 8px 28px #23334b0a;backdrop-filter:blur(22px) saturate(1.2)}
+.portfolio-links a{transition:color .2s,transform .2s}.portfolio-links a:hover{transform:translateY(-2px)}
+.portfolio-menu:focus-visible,.portfolio-links a:focus-visible{outline:2px solid #5e83a2;outline-offset:4px}
+/* Shared presentation frame; source product screenshots retain their own styling. */
+.portfolio-case .section,.portfolio-case .case-section{scroll-margin-top:128px}
+.portfolio-case img{max-width:100%}
+.portfolio-case :is(button,a):focus-visible{outline:3px solid #80accb;outline-offset:3px}
+.portfolio-sunac .hero,.portfolio-baidu .hero,.portfolio-debang .cover{isolation:isolate}
+.portfolio-sunac .section,.portfolio-baidu .section,.portfolio-debang .case-section{padding-block:clamp(64px,7vw,104px)}
+.portfolio-sunac .section img,.portfolio-baidu .section img,.portfolio-debang .case-section img{height:auto;object-fit:contain}
+.portfolio-sunac .section :is(h2,h3),.portfolio-baidu .section :is(h2,h3),.portfolio-debang .case-section :is(h2,h3){letter-spacing:-.04em}
+@media(max-width:700px){.portfolio-sunac .section,.portfolio-baidu .section,.portfolio-debang .case-section{padding-block:56px}}
 @media(max-width:700px){.portfolio-header-inner{padding:0 18px}.portfolio-mark-caption{display:none}.portfolio-menu{display:block;margin-left:auto}.portfolio-header.is-open .portfolio-menu span:first-child{transform:translateY(6px) rotate(45deg)}.portfolio-header.is-open .portfolio-menu span:last-child{transform:translateY(-6px) rotate(-45deg)}.portfolio-links{display:none;position:absolute;left:12px;right:12px;top:61px;background:#faf9f6;border:1px solid #e5e3dd;box-shadow:0 18px 45px #18202520;padding:12px;border-radius:10px;flex-direction:column;align-items:stretch;gap:0}.portfolio-header.is-open .portfolio-links{display:flex}.portfolio-links a{padding:14px 12px;font-size:13px!important}.portfolio-links a[aria-current="page"]{background:#f2eee9;border-radius:5px}.portfolio-links a[aria-current="page"]:after{display:none}}
+
+/* Case-specific editorial rhythm, while keeping each product's own UI and palette. */
+.portfolio-sunac .section-heading h2{font-size:clamp(32px,3.15vw,45px);line-height:1.23;letter-spacing:-.055em}
+.portfolio-sunac .section-heading .side{font-size:14px;line-height:1.75;color:#657486}
+.portfolio-sunac #context{background:linear-gradient(180deg,#f5f8fc 0%,#fff 82%)}
+.portfolio-sunac #context .question-layout{padding:32px 0 20px}
+.portfolio-sunac #tasks{background:#f1f6fa}
+.portfolio-sunac #tasks .task-board{box-shadow:0 30px 70px #0d3c7118;border-radius:12px;overflow:hidden}
+.portfolio-sunac #solution .shot-wrap{border-radius:10px;overflow:hidden;box-shadow:0 25px 70px #0d31521c}
+.portfolio-sunac :is(#context,#tasks,#solution) :is(button,a):focus-visible{outline-color:#277bcc}
+.portfolio-debang .case-section .section-head h2{font-size:clamp(36px,4vw,55px);line-height:1.2}
+.portfolio-debang .case-section .section-lede{font-size:16px;line-height:1.8;color:#60636a}
+.portfolio-debang #overview{background:linear-gradient(135deg,#fbf8f5 0%,#fff 70%)}
+.portfolio-debang #overview .overview-layout{gap:clamp(24px,4vw,60px)}
+.portfolio-debang #solution .design-story{border-radius:10px;box-shadow:0 25px 75px #302a2112;overflow:hidden}
+.portfolio-debang #solution .story-visual{background:linear-gradient(140deg,#f4f0ec,#e8ebf0)}
+.portfolio-baidu .section-top h2{font-size:clamp(36px,4vw,54px);line-height:1.18}
+.portfolio-baidu .intro-copy{font-size:16px;line-height:1.8;color:#555f76}
+.portfolio-baidu #overview{background:linear-gradient(180deg,#f6f8ff 0%,#fff 100%)}
+.portfolio-baidu #overview .issues{display:grid;grid-template-columns:1.12fr .88fr;gap:14px}
+.portfolio-baidu #overview .issues .issue{border-radius:9px;background:#fff;box-shadow:0 15px 35px #253f8b0b;border:1px solid #e6eaff}
+.portfolio-baidu #overview .issues .issue:first-child{grid-row:span 2;background:#e9efff;border-color:#d8e2ff}
+.portfolio-baidu #redesign .compare-card{box-shadow:0 25px 60px #193a8014}
+.portfolio-baidu #interaction{background:radial-gradient(ellipse at 84% 17%,#778dfb52,transparent 42%),#101d48}
+@media(max-width:768px){.portfolio-baidu #overview .issues{grid-template-columns:1fr}.portfolio-baidu #overview .issues .issue:first-child{grid-row:auto}.portfolio-sunac #context .question-layout{padding:12px 0}}
+@media(max-width:700px){.portfolio-sunac .section-heading h2,.portfolio-debang .case-section .section-head h2,.portfolio-baidu .section-top h2{font-size:clamp(30px,8vw,39px)}.portfolio-debang #solution .design-story{border-radius:6px}.portfolio-baidu #overview .issues{gap:10px}}
+.portfolio-debang #presentation-tools-toggle,.portfolio-debang #editor-tools{display:none!important}
+@media(max-width:700px){html:has(.portfolio-debang),.portfolio-debang{overflow-x:clip}.portfolio-debang .table-scroller{max-width:100%;overflow-x:auto}}

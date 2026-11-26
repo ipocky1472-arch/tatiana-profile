@@ -123,3 +123,11 @@
 .motion-feature-phone{width:205px;height:auto;aspect-ratio:1125/2355;padding:0;border:6px solid #181918;border-radius:34px;background:#fff url('/projects/breathing/assets/figma-original-initial.png') center/100% 100% no-repeat;overflow:hidden;box-shadow:0 24px 50px #8e664733}
 .motion-feature-phone>*{display:none!important}
 @media(max-width:700px){.motion-feature-phone{width:183px;height:auto}}
+
+/* Presentation frame only: the restored app screen and timing stay untouched. */
+.breathing-hero{background:linear-gradient(180deg,#f8d4bb 0 48%,#fffaf6 48%)}
+.breathing-hero h1{font-size:clamp(50px,5.1vw,72px);line-height:1.17;letter-spacing:-.055em}
+.breathing-demo-section h2,.breathing-rules h2{font-size:clamp(34px,3.7vw,52px);line-height:1.24}
+.breathing-demo-grid{border:1px solid #f2e5db;box-shadow:0 26px 70px #5c392117}
+.motion-feature-visual:before{content:"";position:absolute;inset:3% 5%;border-radius:47% 53% 43% 57%;background:radial-gradient(ellipse at 30% 45%,#ffd8c4c7,transparent 56%),radial-gradient(ellipse at 72% 55%,#ded7ef9c,transparent 56%);filter:blur(30px);pointer-events:none}
+@media(max-width:700px){.breathing-hero h1{font-size:clamp(45px,12vw,54px)}.breathing-demo-section h2,.breathing-rules h2{font-size:clamp(30px,8vw,38px)}}
