@@ -72,6 +72,16 @@ The original PNG is the rendered screen itself. The fixed status bar, top naviga
 - Post-fix evidence: title-group center, one-digit center, and two-digit center are each within 0.008 CSS px of the ring center. One- and two-digit widths are both 60.0625 CSS px. Browser console errors: none.
 - Required fidelity surfaces: typography and spacing now match the reference proportions; ring colors, geometry, source image quality, and copy remain unchanged.
 
+### Pass 4 — completion readout alignment
+
+- Source visual truth: `C:/Users/86131/AppData/Local/Temp/codex-clipboard-c42534b5-6947-428d-9269-3ee8efb530eb.png`; the established breathing-stage type scale remains the alignment reference.
+- Browser-rendered focused screenshots: `../../outputs/breathing-readout-inhale-final.png`, `../../outputs/breathing-readout-hold-final.png`, `../../outputs/breathing-readout-exhale-final.png`, `../../outputs/breathing-readout-complete-final.png`, and `../../outputs/breathing-readout-complete-mobile.png`.
+- Viewports: desktop 1440 × 1000 CSS px and mobile 390 × 844 CSS px. Focused crops use a common 432 px output width; source completion screenshot is 588 × 345 px and serves as a composition reference rather than a pixel-aligned full-screen comparison.
+- P2 found: completion applied a separate 9 px title, 18 px time, and extra top margin, shifting the text hierarchy and alignment.
+- Fix: all four states now share the same centered label and number track. Complete hides only the question icon and uses `0.58` of the countdown font size for the longer `01:16` value.
+- Post-fix metrics: desktop label top 25.8125 px and number track top 49.8125 px in Inhale, Hold, Exhale, and Complete. Horizontal center error is at most 0.008 CSS px. Completion time is 80.125 px wide within a 124.641 px inner circle; at 390 px it is 74.188 px within 117.594 px. No page overflow or browser errors.
+- State verification: the real 76-second course reached Complete before capture. Ring dimensions, colors, timer state, and animation logic were not changed. Font, spacing, image quality, and text content were checked in the focused captures.
+
 ### Remaining source constraints
 
 - P3: the supplied Figma context exposes full-screen initial, active, and exhale raster assets, but no separate full-screen Hold raster. The Hold phase strip is derived from the same source pixels, with only its active/inactive colors changed.
