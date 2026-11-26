@@ -35,6 +35,8 @@
   hero.prepend(canvas);
   const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return;
+  const lensCanvas = document.createElement('canvas');
+  const lensCtx = lensCanvas.getContext('2d', { alpha: true });
   let w = 0, h = 0, last = 0, visible = true;
   let pointer = { x: .5, y: .45 }, eased = { x: .5, y: .45 };
   const resize = () => {
@@ -42,6 +44,7 @@
     w = Math.max(1, Math.round(box.width * .55));
     h = Math.max(1, Math.round(box.height * .55));
     canvas.width = w; canvas.height = h;
+    lensCanvas.width = w; lensCanvas.height = h;
   };
   new ResizeObserver(resize).observe(hero);
   new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? false; }, { threshold: .01 }).observe(hero);
@@ -72,6 +75,35 @@
       gradient.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = gradient; ctx.fillRect(0, 0, w, h);
     });
+    if (lensCtx) {
+      // Re-sample the animated color field through a gently displaced glass pane.
+      lensCtx.clearRect(0, 0, w, h);
+      lensCtx.drawImage(canvas, 0, 0);
+      const art = hero.querySelector('.hero-art')?.getBoundingClientRect();
+      const host = hero.getBoundingClientRect();
+      if (art) {
+        const scale = w / host.width;
+        const x = (art.left - host.left + art.width * .12) * scale;
+        const y = (art.top - host.top + art.height * .10) * scale;
+        const glassW = art.width * .82 * scale;
+        const glassH = art.height * .76 * scale;
+        ctx.save();
+        ctx.beginPath(); ctx.roundRect(x, y, glassW, glassH, [48, 15, 42, 20]); ctx.clip();
+        ctx.globalAlpha = .65;
+        for (let row = 0; row < glassH; row += 4) {
+          const wave = Math.sin(row / glassH * Math.PI * 2 + t * .35) * 8 + (eased.x - .5) * 7;
+          ctx.drawImage(lensCanvas, x + wave, y + row, glassW, 4, x, y + row, glassW, 4);
+        }
+        ctx.globalAlpha = 1;
+        const sheen = ctx.createLinearGradient(x, y, x + glassW, y + glassH);
+        sheen.addColorStop(0, 'rgba(255,255,255,.12)');
+        sheen.addColorStop(.47, 'rgba(255,255,255,.02)');
+        sheen.addColorStop(.55, 'rgba(255,255,255,.13)');
+        sheen.addColorStop(1, 'rgba(255,255,255,.01)');
+        ctx.fillStyle = sheen; ctx.fillRect(x, y, glassW, glassH);
+        ctx.restore();
+      }
+    }
   };
   resize(); requestAnimationFrame(draw);
 })();
