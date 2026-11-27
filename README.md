@@ -8,6 +8,12 @@
 node scripts/verify-static.mjs
 ```
 
+部署完成后，可检查公开页面与静态资源的 HTTP 响应：
+
+```bash
+node scripts/verify-production.mjs https://tatiana-profile.vercel.app
+```
+
 用任意静态服务器以 `dist/` 为网站根目录即可预览。项目链接使用根路径，因此不要直接通过 `file://` 打开 HTML。
 
 ## Vercel
