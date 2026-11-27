@@ -1,0 +1,31 @@
+# Local dependencies and deployment state
+node_modules/
+.vercel/
+.next/
+.output/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.netrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+
+# Local previews, packages and operating-system files
+outputs/
+screenshots/
+*.tar
+*.tar.gz
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

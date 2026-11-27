@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/verify-static.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/projects/f7", "destination": "/projects/f7/index.html" },
+    { "source": "/projects/f7/", "destination": "/projects/f7/index.html" },
+    { "source": "/projects/sunac", "destination": "/projects/sunac/index.html" },
+    { "source": "/projects/sunac/", "destination": "/projects/sunac/index.html" },
+    { "source": "/projects/debang", "destination": "/projects/debang/index.html" },
+    { "source": "/projects/debang/", "destination": "/projects/debang/index.html" },
+    { "source": "/projects/baidu", "destination": "/projects/baidu/index.html" },
+    { "source": "/projects/baidu/", "destination": "/projects/baidu/index.html" },
+    { "source": "/projects/breathing", "destination": "/projects/breathing/index.html" },
+    { "source": "/projects/breathing/", "destination": "/projects/breathing/index.html" }
+  ]
+}
