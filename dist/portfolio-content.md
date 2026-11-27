@@ -2,26 +2,26 @@
 
 作者方向：UX/UI 设计、交互设计、用户体验设计、汽车 HMI、产品设计。
 
-作品集公开网址：https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/
+作品集公开网址：https://tatiana-profile.vercel.app/
 
 本文件是作品集的纯文本镜像，用于搜索引擎、浏览器代理和 ChatGPT 读取。视觉页面、设计图片与交互原型仍以各项目详情页为准。
 
 ## 项目目录
 
 1. 飞凡 F7 智能座舱 HMI 体验优化设计
-   - 详情页：https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/f7/
+   - 详情页：https://tatiana-profile.vercel.app/projects/f7/
    - 能力重点：用户研究、汽车 HMI、ADAS 状态与风险设计、信息架构、交互与视觉设计、真实项目交付。
 2. 融创供应商协同平台首页改版
-   - 详情页：https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/sunac/
+   - 详情页：https://tatiana-profile.vercel.app/projects/sunac/
    - 能力重点：企业级 B 端平台、业务任务梳理、首页信息架构、Banner 设计、产品与开发协作上线。
 3. 德邦证券 APP 改版
-   - 详情页：https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/debang/
+   - 详情页：https://tatiana-profile.vercel.app/projects/debang/
    - 能力重点：金融信息组织、移动端体验、社区与决策辅助模块、组件与视觉规范。
 4. 百度搜索「故宫」场景改版
-   - 详情页：https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/baidu/
+   - 详情页：https://tatiana-profile.vercel.app/projects/baidu/
    - 能力重点：搜索结果信息重组、移动端手势、双阈值下拉概念原型。
 5. 睡眠 APP 呼吸课程设计
-   - 详情页：https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/breathing/
+   - 详情页：https://tatiana-profile.vercel.app/projects/breathing/
    - 能力重点：UI Motion Design、Micro-interaction、时间驱动状态、阶段反馈与动效节奏。
 
 ---
@@ -259,7 +259,7 @@ ADAS：运行状态不易确认、风险提示层级不足 → 分别建立系�
 
 设计来源与归属：Figma 历史署名为“张耀中—设计”（2022）。源文件中的“影笑科技测试”为历史测试标记，作品集不据此声明客户关系、商业上线或测试成果。网页原型依据静态界面及动效说明实现。
 
-详情页：https://uxui-portfolio-f7-20261106.ipocky1472.chatgpt.site/projects/breathing/
+详情页：https://tatiana-profile.vercel.app/projects/breathing/
 
 ---
 
