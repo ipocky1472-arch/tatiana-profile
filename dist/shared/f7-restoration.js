@@ -101,13 +101,31 @@
   Object.entries(locations).forEach(([group,parent])=>{
     const node=gallery(group); if (!parent||!node) return;
     if(group==='related'){const wrap=document.createElement('div');wrap.className='ff7-container';wrap.append(node);parent.append(wrap);}
+    else if(group==='adas'){
+      const wrap=document.createElement('details');wrap.className='ff7-v2-archive';
+      wrap.innerHTML='<summary>展开八组 ADAS 设计过程与方案探索</summary>';
+      wrap.append(node);parent.append(wrap);
+    }
     else parent.append(node);
   });
 
   const categoryNames={system:'系统运行状态',environment:'驾驶情境',collision:'碰撞预警',takeover:'方向盘与注意提醒',instrument:'完整仪表',functions:'辅助驾驶功能',cards:'功能组件',reference:'补充设计'};
-  const publicSceneNames={'1:8800':'方向盘操作提醒图形','1:9988':'高强度提醒背景','1:10038':'保持注意并手握方向盘'};
+  const publicSceneNames={
+    '1:8730':'前方无车','1:8731':'前方碰撞预警','1:8732':'二级侧后方盲区预警',
+    '1:8752':'二级侧后盲区碰撞预警','1:8784':'变道辅助','1:8799':'行人碰撞预警',
+    '1:8800':'握住方向盘提示图形','1:8801':'自动刹车','1:8802':'一级侧后方盲区预警',
+    '1:8822':'一级侧后盲区碰撞预警','1:8840':'一级后方碰撞预警','1:8841':'二级后方碰撞预警',
+    '1:8842':'自动巡航辅助 · 跟车 3 档','1:8843':'自动巡航辅助 · 跟车 2 档',
+    '1:8863':'激活状态','1:8864':'未激活状态','1:9988':'高强度提醒背景',
+    '1:10038':'保持注意并手握方向盘','1:9645':'方向盘操作提醒仪表',
+    '1:9767':'辅助驾驶激活仪表','1:9849':'导航中的方向盘操作提醒仪表','1:9942':'辅助驾驶关闭仪表',
+    '1:9985':'感知信息与影音区域','1:9986':'影音主视图布局 A','1:9987':'影音主视图布局 B',
+    '1:9989':'方向盘提醒图标与提示文字','1:10015':'方向盘提醒图标局部',
+    '1:10041':'方向盘与提示文案局部','1:10014':'警示提示背景组件',
+    '1:10040':'暖色提示背景组件','1:9051':'补充视觉参考（非 ADAS 场景）'
+  };
   const sceneName=item=>publicSceneNames[item.id]||item.name;
-  const functionSceneIds=new Set(['1:8842','1:8730']);
+  const functionSceneIds=new Set(['1:8842','1:8843','1:8730']);
   const groupFor=item=>functionSceneIds.has(item.id)?'functions':item.group;
   const sceneDescriptions={
     '1:8863':'辅助驾驶功能已激活；可与未开启状态对照，观察主车、车道与提示区域。',
@@ -143,7 +161,11 @@
       <div class="ff7-explorer-panel" role="tabpanel" tabindex="0"><button type="button" class="ff7-explorer-image" data-zoom="" data-alt=""><img alt="" loading="lazy"><span>放大查看 ↗</span></button>
       <div class="ff7-explorer-caption"><span class="ff7-source-node"></span><h4></h4><p></p></div></div></div>
       <details class="ff7-adas-labels"><summary>查看全部 ADAS 场景标签</summary><div>${original.adasLabels.map(label=>'<span>'+esc(label.text)+'</span>').join('')}</div></details>`;
-  document.querySelector('#adas-design > .ff7-container')?.append(explorer);
+  const explorerWrap=document.createElement('details');
+  explorerWrap.className='ff7-v2-archive';
+  explorerWrap.innerHTML='<summary>展开完整 ADAS 设计成果库（45 项）</summary>';
+  explorerWrap.append(explorer);
+  document.querySelector('#adas-design > .ff7-container')?.append(explorerWrap);
   const cats=[...explorer.querySelectorAll('.ff7-explorer-cats button')];
   const list=explorer.querySelector('.ff7-explorer-list');
   const view=explorer.querySelector('.ff7-explorer-panel');
