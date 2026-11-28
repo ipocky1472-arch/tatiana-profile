@@ -1,0 +1,76 @@
+/* F7 V2.1: delivery evidence and focused interaction repairs. */
+.ff7-case .ff7-impact-facts{display:flex;align-items:end;gap:clamp(36px,8vw,130px);padding:24px 0 34px;border-top:1px solid #c9d0d1;border-bottom:1px solid #c9d0d1;margin-top:46px}
+.ff7-case .ff7-impact-facts>div{display:flex;align-items:baseline;gap:18px;min-width:0}
+.ff7-case .ff7-impact-facts strong{font:660 clamp(34px,4.8vw,66px)/1.1 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;letter-spacing:-.07em;color:#182b38;white-space:nowrap}
+.ff7-case .ff7-impact-facts span{font-size:12px;color:#667781;white-space:nowrap}
+.ff7-case .ff7-delivery-showcase{margin-top:76px;gap:72px}
+.ff7-case .ff7-delivery-showcase article,.ff7-case .ff7-delivery-showcase article:nth-child(1),.ff7-case .ff7-delivery-showcase article:nth-child(2),.ff7-case .ff7-delivery-showcase article:nth-child(3){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.6fr);gap:38px;align-items:center}
+.ff7-case .ff7-delivery-showcase article:nth-child(2)>.ff7-delivery-media{order:2}
+.ff7-case .ff7-delivery-showcase article:nth-child(2)>div:last-child{order:1}
+.ff7-case .ff7-delivery-showcase article>div:last-child>p{font-size:13px;line-height:1.85;color:#4d5a60}
+.ff7-case .ff7-delivery-media.is-pair,.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media.is-pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:8px;padding:8px;background:#14202b;align-items:center}
+.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media.is-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ff7-case .ff7-delivery-media.is-pair button,.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media button,.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media button:first-child,.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media button:last-child{display:flex;flex-direction:column;justify-content:center;min-height:0;height:auto;aspect-ratio:auto;overflow:visible;background:#14202b}
+.ff7-case .ff7-delivery-media.is-pair button img,.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media button:first-child img,.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media button:last-child img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;object-position:center}
+.ff7-case .ff7-delivery-media.is-pair button span{position:static;align-self:flex-end;margin:7px 5px 2px;padding:5px 7px;background:#0d1924;color:#e9f5fd}
+.ff7-case .ff7-evolution{margin-top:112px;padding-top:36px;border-top:1px solid #bdc9ce}
+.ff7-case .ff7-evolution-head{display:grid;grid-template-columns:1fr 1fr;gap:12px 35px;align-items:start;margin-bottom:33px}
+.ff7-case .ff7-evolution-head .ff7-index{grid-column:1/-1;margin:0}
+.ff7-case .ff7-evolution-head h3{font-size:clamp(30px,3vw,44px);letter-spacing:-.05em;line-height:1.25;margin:0}
+.ff7-case .ff7-evolution-head>p:last-child{font-size:13px;line-height:1.9;color:#596870;margin:3px 0 0}
+.ff7-case .ff7-evolution-compare{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:15px;align-items:stretch}
+.ff7-case .ff7-evolution-design,.ff7-case .ff7-evolution-product{min-width:0;margin:0;background:#14202b;color:#ecf4fa;padding:20px}
+.ff7-case .ff7-evolution-design>span,.ff7-case .ff7-evolution-product>span{display:block;font:700 10px/1.5 system-ui;letter-spacing:.1em;color:#9ec9e4;margin-bottom:17px}
+.ff7-case .ff7-evolution-design>button:not(.ff7-evolution-source){display:block;width:100%;padding:0;border:0;background:transparent;margin:0 0 8px;cursor:zoom-in}
+.ff7-case .ff7-evolution-design img{display:block;width:100%;height:auto;max-width:420px;margin:auto;object-fit:contain}
+.ff7-case .ff7-evolution-product>button,.ff7-case .ff7-evolution-context button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.ff7-case .ff7-evolution-product img,.ff7-case .ff7-evolution-context img{display:block;width:100%;height:auto;object-fit:contain}
+.ff7-case .ff7-evolution-design p,.ff7-case .ff7-evolution-product figcaption{font-size:11px;line-height:1.8;color:#bfd0db;margin:14px 0}
+.ff7-case .ff7-evolution-source{background:none;border:0;border-bottom:1px solid #a5cee7;color:#c4e7fb;padding:7px 0;font-size:11px;cursor:zoom-in}
+.ff7-case .ff7-evolution-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ff7-case .ff7-evolution-tags span{border:1px solid #b8c8d1;padding:8px 11px;font-size:11px;color:#405865}
+.ff7-case .ff7-evolution-context{margin-top:27px;border-top:1px solid #d3d9da;padding-top:15px}
+.ff7-case .ff7-evolution-context summary{cursor:pointer;font-size:12px;color:#244b63;font-weight:700;min-height:36px}
+.ff7-case .ff7-evolution-context button{max-width:760px;margin-top:12px}
+.ff7-case .ff7-evolution-context p{font-size:11px;line-height:1.8;color:#6b767c}
+
+/* Move image actions out of light artwork and preserve the full design frame. */
+.ff7-case .ff7-v2-scene-image,.ff7-case .ff7-v2-instrument-image,.ff7-case .ff7-explorer-image{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.ff7-case .ff7-v2-scene-image span,.ff7-case .ff7-v2-instrument-image span,.ff7-case .ff7-explorer-image span{position:static;align-self:flex-end;margin:8px 10px 10px;padding:8px 11px;background:#142536;color:#fff;border-radius:3px;line-height:1.35}
+.ff7-case .ff7-v2-scene-caption,.ff7-case .ff7-explorer-caption{position:relative;z-index:1;background:#111e2c;color:#e8f3fb}
+.ff7-case .ff7-v2-scene-grid button,.ff7-case .ff7-v2-card-grid button{display:flex;flex-direction:column}
+.ff7-case .ff7-v2-card-grid button span{position:static;align-self:flex-end;margin:5px 8px 8px;padding:5px 7px;background:#142536;color:#fff;font-size:10px}
+
+/* Make the active chapter discoverable at narrow widths without page overflow. */
+.ff7-case .ff7-chapter-list{scrollbar-width:none;overscroll-behavior-x:contain}
+.ff7-case .ff7-chapter-list a{flex:0 0 auto}
+.ff7-case .ff7-chapters-inner{position:relative;min-width:0}
+@media(max-width:700px){
+  .ff7-case .ff7-chapter-brand{display:none}
+  .ff7-case .ff7-chapter-list{width:100%;padding-right:23px}
+  .ff7-case .ff7-chapters-inner:after{content:'→';position:absolute;right:0;top:0;height:100%;width:25px;display:grid;place-items:center;color:#a7c5da;background:linear-gradient(90deg,#11172000,#111720 42%);pointer-events:none;font-size:17px}
+  .ff7-case .ff7-delivery-showcase article,.ff7-case .ff7-delivery-showcase article:nth-child(1),.ff7-case .ff7-delivery-showcase article:nth-child(2),.ff7-case .ff7-delivery-showcase article:nth-child(3){grid-template-columns:1fr;gap:19px}
+  .ff7-case .ff7-delivery-showcase article:nth-child(2)>.ff7-delivery-media,.ff7-case .ff7-delivery-showcase article:nth-child(2)>div:last-child{order:initial}
+  .ff7-case .ff7-impact-facts{gap:20px;justify-content:space-between;margin-top:27px;padding:20px 0 24px}
+  .ff7-case .ff7-impact-facts>div{display:block}
+  .ff7-case .ff7-impact-facts strong{font-size:clamp(28px,8vw,38px);display:block}
+  .ff7-case .ff7-impact-facts span{display:block;margin-top:9px;font-size:10px}
+  .ff7-case .ff7-delivery-showcase{margin-top:48px;gap:54px}
+  .ff7-case .ff7-evolution{margin-top:74px}
+  .ff7-case .ff7-evolution-head,.ff7-case .ff7-evolution-compare{grid-template-columns:1fr}
+  .ff7-case .ff7-evolution-design,.ff7-case .ff7-evolution-product{padding:16px}
+  .ff7-case .ff7-voice-skill-detail{padding:18px 4px}
+}
+@media(max-width:370px){.ff7-case .ff7-delivery-media.is-pair,.ff7-case .ff7-delivery-showcase article:nth-child(2) .ff7-delivery-media.is-pair{grid-template-columns:1fr}.ff7-case .ff7-chapter-list{gap:14px}}
+.ff7-case .ff7-voice-skill-detail{padding:28px 34px;min-height:420px}
+.ff7-case .ff7-voice-skill-detail>div{max-width:580px}
+.ff7-case .ff7-voice-skill-detail small{font-size:10px;color:#8bc8ec}
+.ff7-case .ff7-voice-skill-detail h4{font-size:28px;margin:14px 0}
+.ff7-case .ff7-voice-skill-detail p{font-size:12px;line-height:1.8;color:#cadbe5}
+.ff7-case .ff7-voice-skill-detail img{display:block;width:min(100%,430px);height:auto;margin:18px 0;object-fit:contain}
+.ff7-case .ff7-voice-skill-detail span{display:block;font-size:10px;color:#8daabd;line-height:1.7}
+body.ff7-menu-open .ff7-chapters{visibility:hidden;pointer-events:none}
+body.ff7-menu-open .ff7-zoom,body.ff7-menu-open .ff7-v2-scene-image span,body.ff7-menu-open .ff7-v2-instrument-image span{visibility:hidden}
+body.ff7-lightbox-open .ff7-chapters,body.ff7-lightbox-open .portfolio-header{visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.ff7-case .ff7-chapter-list{scroll-behavior:auto}}
+@media(max-width:700px){.ff7-case .ff7-voice-skill-detail{padding:18px 4px;min-height:0}}

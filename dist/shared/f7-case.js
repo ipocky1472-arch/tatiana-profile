@@ -55,13 +55,16 @@
   const dialogImage = dialog?.querySelector('img');
   const closeButton = dialog?.querySelector('.ff7-lightbox-close');
   let opener = null;
+  let pageScroll = 0;
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-zoom]');
     if (!button) return;
     if (!dialog || !dialogImage) return;
     opener = button;
+    pageScroll = window.scrollY;
     dialogImage.src = button.dataset.zoom;
     dialogImage.alt = button.dataset.alt || button.querySelector('img')?.alt || '设计图片';
+    document.body.classList.add('ff7-lightbox-open');
     dialog.showModal();
     closeButton?.focus();
   });
@@ -88,5 +91,10 @@
   });
   closeButton?.addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog?.addEventListener('close', () => { dialogImage.removeAttribute('src'); setScale(1); opener?.focus(); });
+  dialog?.addEventListener('close', () => {
+    dialogImage.removeAttribute('src');setScale(1);
+    document.body.classList.remove('ff7-lightbox-open');
+    window.scrollTo({top:pageScroll,behavior:'auto'});
+    if(opener?.isConnected)opener.focus({preventScroll:true});
+  });
 })();

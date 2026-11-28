@@ -203,9 +203,9 @@
   selectCategory(category);
 
   const voiceExamples=[
-    {name:'导航',skills:[{label:'我要去公司',result:'进入导航任务，当前分类与选中卡片继续保持可见。'},{label:'我要去好特卖',result:'地点指令集中在导航分类内，不必回到跨列内容重新扫描。'}]},
+    {name:'导航',skills:[{label:'我要去公司',result:'导航指令归入同一分类，当前分类与选中卡片保持可见。'},{label:'我要去好特卖',result:'地点指令集中在导航分类内，不必回到跨列内容重新扫描。'}]},
     {name:'天气',skills:[{label:'明天的天气',result:'天气指令在单一分类中直接呈现，分类与示例关系始终可见。'}]},
-    {name:'音乐与影音',skills:[{label:'我要听童年',result:'音乐示例以独立卡片呈现，选择后进入对应内容任务。'},{label:'我要听好日子',result:'前后方案均为三步。新版先定位分类，再在同一视野读取技能卡片。'},{label:'打开我的收藏',result:'收藏入口归入影音分类，当前选择通过高亮保持可见。'},{label:'播放今日视频',result:'视频与音乐共享影音分类，同时用不同技能卡片区分内容。'}]},
+    {name:'音乐与影音',skills:[{label:'我要听童年',result:'音乐示例以独立卡片呈现，类别和技能名称在同一视野内可见。'},{label:'我要听好日子',result:'前后方案均为三步。新版先定位分类，再在同一视野读取技能卡片。'},{label:'打开我的收藏',result:'收藏入口归入影音分类，当前选择通过高亮保持可见。'},{label:'播放今日视频',result:'视频与音乐共享影音分类，同时用不同技能卡片区分内容。'}]},
     {name:'车控',skills:[{label:'调高空调温度',result:'车控指令与内容技能分开组织，避免不同任务混排。'}]},
     {name:'车辆信息',skills:[{label:'胎压是多少',result:'车辆查询单独成类，与娱乐、导航任务保持清晰边界。'}]}
   ];
@@ -218,7 +218,7 @@
   const voiceDemo=document.createElement('div');
   voiceDemo.className='ff7-voice-demo';
   voiceDemo.innerHTML=`<div class="ff7-source-heading"><div><span>VOICE / TASK EXPLORER</span><h3>从分类定位，到技能与设置反馈</h3></div><p>操作发生在右侧车机界面内；外部区域只提示当前任务。演示复用项目中的真实名称与组织逻辑，网页反馈不代表量产车机动效。</p></div>
-    <ol class="ff7-voice-task-steps" aria-label="语音任务步骤"><li class="is-active"><span>01</span>进入技能库</li><li><span>02</span>选择分类</li><li><span>03</span>选择技能</li><li><span>04</span>查看对应功能</li></ol>
+    <ol class="ff7-voice-task-steps" aria-label="语音任务步骤"><li class="is-active"><span>01</span>进入技能库</li><li><span>02</span>选择分类</li><li><span>03</span>选择技能</li><li><span>04</span>查看技能说明</li></ol>
     <div class="ff7-voice-mode" aria-label="演示内容"><button type="button" aria-pressed="true" data-mode="skills">技能查找</button><button type="button" aria-pressed="false" data-mode="settings">个性化设置</button></div>
     <div class="ff7-voice-demo-grid"><aside class="ff7-voice-demo-guide" aria-live="polite"><span>CURRENT TASK</span><strong>进入技能库</strong><p>从车机界面开始操作。进入后，分类、技能与当前位置保持在同一界面。</p></aside><div class="ff7-voice-demo-stage"><div class="ff7-voice-product" aria-live="polite"></div><div class="ff7-voice-reference"><span>完整设计探索</span><button type="button" data-zoom="/projects/f7/assets/original-frames/portfolio-1-6242.jpg" data-alt="技能库信息架构与完整界面设计">技能库展板 ↗</button><button type="button" data-zoom="/projects/f7/assets/original-frames/portfolio-1-6458.jpg" data-alt="唤醒词、自定义应答与多音区设置设计">设置展板 ↗</button></div></div></div>`;
   document.querySelector('#voice-design .ff7-settings')?.before(voiceDemo);
@@ -228,7 +228,7 @@
   const guideTitle=voiceDemo.querySelector('.ff7-voice-demo-guide strong');
   const guideText=voiceDemo.querySelector('.ff7-voice-demo-guide p');
   let activeVoiceCategory=0;
-  const skillStepLabels=['进入技能库','选择分类','选择技能','查看对应功能'];
+  const skillStepLabels=['进入技能库','选择分类','选择技能','查看技能说明'];
   const settingStepLabels=['进入语音设置','选择设置项','调整当前状态','确认设置反馈'];
   function markSteps(last){taskSteps.forEach((step,i)=>step.classList.toggle('is-active',i<=last));}
   function setStepLabels(labels){taskSteps.forEach((step,i)=>{step.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span>${labels[i]}`;});}
@@ -253,10 +253,16 @@
   }
   function renderSkillStage(skillIndex){
     const category=voiceExamples[activeVoiceCategory],skill=category.skills[skillIndex];
-    voiceProduct.innerHTML=`<div class="ff7-voice-product-top"><span>技能库</span><b>${esc(category.name)} / ${esc(skill.label)}</b></div><div class="ff7-voice-product-body">${skillNav()}<div class="ff7-voice-product-content"><button type="button" class="ff7-voice-back">← 返回${esc(category.name)}</button><small>已选技能</small><h4>“${esc(skill.label)}”</h4><div class="ff7-voice-product-card"><button type="button" class="ff7-voice-action">查看对应功能</button><p class="ff7-voice-product-result" hidden>${esc(skill.result)}</p></div></div></div>`;
+    voiceProduct.innerHTML=`<div class="ff7-voice-product-top"><span>技能库</span><b>${esc(category.name)} / ${esc(skill.label)}</b></div><div class="ff7-voice-product-body">${skillNav()}<div class="ff7-voice-product-content"><button type="button" class="ff7-voice-back">← 返回${esc(category.name)}</button><small>已选技能</small><h4>“${esc(skill.label)}”</h4><div class="ff7-voice-product-card"><p>当前技能位于${esc(category.name)}分类。可查看这张卡片的组织方式。</p><button type="button" class="ff7-voice-action">查看技能说明</button></div></div></div>`;
     wireSkillNav();voiceProduct.querySelector('.ff7-voice-back')?.addEventListener('click',()=>renderCategoryStage(activeVoiceCategory));
-    voiceProduct.querySelector('.ff7-voice-action')?.addEventListener('click',event=>{const result=voiceProduct.querySelector('.ff7-voice-product-result');result.hidden=false;event.currentTarget.textContent='已进入对应功能';event.currentTarget.disabled=true;updateGuide('已进入对应功能',skill.result);markSteps(3);});
-    updateGuide('确认当前技能',`已在${category.name}分类中选择“${skill.label}”，可继续查看对应功能。`);markSteps(2);
+    voiceProduct.querySelector('.ff7-voice-action')?.addEventListener('click',()=>renderSkillDetail(skillIndex));
+    updateGuide('确认当前技能',`已在${category.name}分类中选择“${skill.label}”，可查看对应的设计说明。`);markSteps(2);
+  }
+  function renderSkillDetail(skillIndex){
+    const category=voiceExamples[activeVoiceCategory],skill=category.skills[skillIndex];
+    voiceProduct.innerHTML=`<div class="ff7-voice-product-top"><span>技能库 / 设计说明</span><b>${esc(category.name)}</b></div><div class="ff7-voice-skill-detail"><button type="button" class="ff7-voice-back">← 返回技能卡片</button><div><small>${esc(category.name)} / ${esc(skill.label)}</small><h4>“${esc(skill.label)}”</h4><p>${esc(skill.result)}</p><img src="/projects/f7/assets/original/voice-card-b.png" alt="智能语音技能卡片设计示例" loading="lazy"><span>这里展示技能卡片的设计说明，不模拟尚无对应界面素材的功能跳转。</span></div></div>`;
+    voiceProduct.querySelector('.ff7-voice-back')?.addEventListener('click',()=>renderSkillStage(skillIndex));
+    updateGuide('技能设计说明',skill.result);markSteps(3);
   }
   function settingControl(item){
     if(item.type==='wake')return `<div class="ff7-setting-field"><span>当前唤醒词</span><strong>自定义唤醒词</strong><button type="button" data-demo-option aria-pressed="true">已启用</button></div>`;
@@ -311,20 +317,44 @@
   });
   selectMedia(0);
 
-  const deliveryAdas=document.querySelector('.ff7-delivery-showcase article:first-child .ff7-delivery-flow>div:last-child p');
-  if(deliveryAdas)deliveryAdas.textContent='完整仪表、碰撞预警、方向盘与注意提醒、辅助驾驶功能组件。';
   const reflectionAdas=document.querySelector('.ff7-reflection-grid article:first-child p');
   if(reflectionAdas)reflectionAdas.textContent='未开启与已激活说明系统是否工作；驾驶风险与方向盘操作提醒则分别回应道路风险和驾驶员注意。只有分开定义，才能在同一仪表中准确组合。';
 
   const chapterLinks=[...document.querySelectorAll('.ff7-chapter-list a[href^="#"]')];
+  const chapterList=document.querySelector('.ff7-chapter-list');
   const sections=chapterLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  let currentChapter='';
+  function activateChapter(id){
+    if(!id||id===currentChapter)return;
+    currentChapter=id;
+    chapterLinks.forEach(link=>{const active=link.hash==='#'+id;link.classList.toggle('is-current',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+    const current=chapterLinks.find(link=>link.hash==='#'+id);
+    if(current&&chapterList&&chapterList.scrollWidth>chapterList.clientWidth){
+      const left=current.offsetLeft-chapterList.offsetLeft-(chapterList.clientWidth-current.offsetWidth)/2;
+      chapterList.scrollTo({left,behavior:reduceMotion.matches?'auto':'smooth'});
+    }
+  }
+  let chapterFrame=0;
+  function updateChapterOnScroll(){
+    if(chapterFrame)return;
+    chapterFrame=requestAnimationFrame(()=>{
+      chapterFrame=0;
+      const threshold=window.innerHeight*.42;
+      const active=[...sections].reverse().find(section=>section.getBoundingClientRect().top<=threshold)||sections[0];
+      activateChapter(active?.id);
+    });
+  }
+  window.addEventListener('scroll',updateChapterOnScroll,{passive:true});
+  window.addEventListener('resize',updateChapterOnScroll,{passive:true});
+  chapterLinks.forEach(link=>link.addEventListener('click',()=>activateChapter(link.hash.slice(1))));
+  updateChapterOnScroll();
+  const portfolioHeader=document.getElementById('portfolio-header');
+  if(portfolioHeader){
+    const syncMenu=()=>document.body.classList.toggle('ff7-menu-open',portfolioHeader.classList.contains('is-open'));
+    new MutationObserver(syncMenu).observe(portfolioHeader,{attributes:true,attributeFilter:['class']});
+    syncMenu();
+  }
   if ('IntersectionObserver' in window) {
-    const observer=new IntersectionObserver(entries=>{
-      const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-      if(!visible)return;
-      chapterLinks.forEach(link=>{const active=link.getAttribute('href')==='#'+visible.target.id;link.classList.toggle('is-current',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
-    },{rootMargin:'-120px 0px -55% 0px',threshold:[0,.15,.35]});
-    sections.forEach(section=>observer.observe(section));
     if(!reduceMotion.matches){
       const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');reveal.unobserve(entry.target);}}),{threshold:.05});
       document.querySelectorAll('.ff7-source-gallery,.ff7-explorer,.ff7-voice-demo,.ff7-media-switcher').forEach(node=>{node.classList.add('ff7-reveal');reveal.observe(node);});
