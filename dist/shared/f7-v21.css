@@ -25,10 +25,10 @@
 .ff7-case .ff7-evolution-design img{display:block;width:100%;height:auto;max-width:420px;margin:auto;object-fit:contain}
 .ff7-case .ff7-evolution-product>button,.ff7-case .ff7-evolution-context button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
 .ff7-case .ff7-evolution-product img,.ff7-case .ff7-evolution-context img{display:block;width:100%;height:auto;object-fit:contain}
-.ff7-case .ff7-evolution-design p,.ff7-case .ff7-evolution-product figcaption{font-size:11px;line-height:1.8;color:#bfd0db;margin:14px 0}
+.ff7-case .ff7-evolution-design p,.ff7-case .ff7-evolution-product figcaption{font-size:13px;line-height:1.75;color:#bfd0db;margin:14px 0}
 .ff7-case .ff7-evolution-source{background:none;border:0;border-bottom:1px solid #a5cee7;color:#c4e7fb;padding:7px 0;font-size:11px;cursor:zoom-in}
 .ff7-case .ff7-evolution-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.ff7-case .ff7-evolution-tags span{border:1px solid #b8c8d1;padding:8px 11px;font-size:11px;color:#405865}
+.ff7-case .ff7-evolution-tags span{border:1px solid #b8c8d1;padding:8px 11px;font-size:12px;color:#405865}
 .ff7-case .ff7-evolution-context{margin-top:27px;border-top:1px solid #d3d9da;padding-top:15px}
 .ff7-case .ff7-evolution-context summary{cursor:pointer;font-size:12px;color:#244b63;font-weight:700;min-height:36px}
 .ff7-case .ff7-evolution-context button{max-width:760px;margin-top:12px}
@@ -54,7 +54,7 @@
   .ff7-case .ff7-impact-facts{gap:20px;justify-content:space-between;margin-top:27px;padding:20px 0 24px}
   .ff7-case .ff7-impact-facts>div{display:block}
   .ff7-case .ff7-impact-facts strong{font-size:clamp(28px,8vw,38px);display:block}
-  .ff7-case .ff7-impact-facts span{display:block;margin-top:9px;font-size:10px}
+  .ff7-case .ff7-impact-facts span{display:block;margin-top:9px;font-size:12px;line-height:1.45}
   .ff7-case .ff7-delivery-showcase{margin-top:48px;gap:54px}
   .ff7-case .ff7-evolution{margin-top:74px}
   .ff7-case .ff7-evolution-head,.ff7-case .ff7-evolution-compare{grid-template-columns:1fr}
