@@ -1,0 +1,82 @@
+/* Voice chapter: preserve the case-study system while giving original UI more space. */
+.ff7-case .ff7-voice-v22 .ff7-section-head{margin-bottom:75px}
+.ff7-case .ff7-voice-keywords{margin-top:24px;font:700 10px/1.6 system-ui;letter-spacing:.1em;color:#68757d}
+.ff7-case .ff7-voice-keywords span{padding:0 9px;color:#bc8e6a}
+.ff7-case .ff7-voice-v22-research,.ff7-case .ff7-voice-v22-architecture,.ff7-case .ff7-voice-card-story,.ff7-case .ff7-voice-v22-settings{border-top:1px solid #d9d4ca;padding-top:56px}
+.ff7-case .ff7-voice-v22-architecture,.ff7-case .ff7-voice-card-story,.ff7-case .ff7-voice-v22-settings{margin-top:96px}
+.ff7-case .ff7-voice-journey-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:35px 0 47px;padding:0;list-style:none;border-top:1px solid #b9aea1}
+.ff7-case .ff7-voice-journey-line li{position:relative;padding:22px 24px 0 0;min-width:0}
+.ff7-case .ff7-voice-journey-line li:before{content:'';position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#b47b52}
+.ff7-case .ff7-voice-journey-line b{font-size:16px}.ff7-case .ff7-voice-journey-line p{margin-top:8px;font-size:12px;line-height:1.65;color:#756d65}
+.ff7-case .ff7-voice-opportunities{border-bottom:1px solid #d9d4ca}
+.ff7-case .ff7-voice-opportunities article{display:grid;grid-template-columns:minmax(0,18fr) minmax(0,42fr) minmax(0,40fr);gap:16px;align-items:start;padding:20px 0;border-top:1px solid #d9d4ca}
+.ff7-case .ff7-voice-opportunities span{font:750 11px/1.5 system-ui;color:#9a7254}.ff7-case .ff7-voice-opportunities p{font-size:13px;line-height:1.7;color:#5e625f}.ff7-case .ff7-voice-opportunities strong{font-size:14px;line-height:1.65;font-weight:650}
+.ff7-case .ff7-voice-v22 .ff7-inline-note{max-width:800px;margin:18px 0 30px;font-size:13px;line-height:1.85;color:#626c70}
+.ff7-case .ff7-voice-v22 figure{margin:0;min-width:0}
+.ff7-case .ff7-voice-v22 figure>span{display:block;margin-bottom:11px;font:750 10px/1.4 system-ui;letter-spacing:.1em;color:#ae8261}
+.ff7-case .ff7-voice-v22 figure button,.ff7-case .ff7-voice-ia-detail button{display:block;width:100%;min-width:0;padding:12px;border:0;background:#111a27;color:#e6f2f9;text-align:left;cursor:zoom-in}
+.ff7-case .ff7-voice-v22 figure button img,.ff7-case .ff7-voice-ia-detail button img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;margin:auto}
+.ff7-case .ff7-voice-v22 figure button small,.ff7-case .ff7-voice-ia-detail button small{display:block;margin:9px 2px 0;text-align:right;font:650 10px/1.4 system-ui;color:#a9c5d8}
+.ff7-case .ff7-voice-v22 figure figcaption{margin-top:12px;color:#697177;font-size:12px;line-height:1.7}
+.ff7-case .ff7-voice-ia-visual{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.ff7-case .ff7-voice-ia-visual figure button{height:360px;display:flex;flex-direction:column;justify-content:center}
+.ff7-case .ff7-voice-ia-visual figure button img{max-height:310px}
+.ff7-case .ff7-voice-ia-detail{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:35px;align-items:center;margin-top:30px;padding:26px;background:#e9e8e4}
+.ff7-case .ff7-voice-ia-detail>div span{font:750 11px/1.5 system-ui;letter-spacing:.06em;color:#567084}
+.ff7-case .ff7-voice-ia-detail>div p{margin-top:13px;font-size:15px;line-height:1.8}
+.ff7-case .ff7-voice-ia-detail button{padding:14px}.ff7-case .ff7-voice-ia-detail button img{max-height:300px}
+.ff7-case .ff7-voice-v22 .ff7-task-path{margin-top:70px;padding:55px 0 0}.ff7-case .ff7-voice-v22 .ff7-task-path article{background:transparent;padding:19px 0;border-top-width:2px}
+.ff7-case .ff7-voice-v22 .ff7-task-path li{font-size:13px;color:#515d61}
+.ff7-case .ff7-voice-v22 .ff7-voice-demo{margin-top:100px}
+.ff7-case .ff7-voice-card-visuals{display:grid;grid-template-columns:1fr 1fr;gap:34px 22px;margin-top:30px;align-items:start}
+.ff7-case .ff7-voice-card-visuals figure button{display:flex;flex-direction:column;justify-content:center;min-height:230px}
+.ff7-case .ff7-voice-card-visuals .ff7-voice-final-cards button,.ff7-case .ff7-voice-card-visuals .ff7-voice-final-screen button{min-height:440px}
+.ff7-case .ff7-voice-card-visuals .ff7-voice-final-cards img{max-height:385px;width:auto;max-width:100%}
+.ff7-case .ff7-voice-card-visuals .ff7-voice-final-screen img{max-height:385px}
+.ff7-case .ff7-voice-v22-settings{display:block;align-items:initial;gap:0;padding-bottom:0}
+.ff7-case .ff7-voice-setting-path{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 30px}
+.ff7-case .ff7-voice-setting-path span{padding:9px 13px;border-left:2px solid #5086a8;background:#e7ebec;font-size:12px;font-weight:650;color:#38596d}
+.ff7-case .ff7-voice-settings-visuals{display:grid;grid-template-columns:minmax(260px,.68fr) minmax(0,1.32fr);gap:26px;align-items:start}
+.ff7-case .ff7-voice-settings-full button img{max-height:640px;width:auto;max-width:100%}
+.ff7-case .ff7-voice-settings-zones button img{max-height:535px}
+.ff7-case .ff7-voice-v22 button:focus-visible{outline:3px solid #438ab8;outline-offset:3px}
+
+/* Comparison markers identify shared details without changing the supplied images. */
+.ff7-case .ff7-evolution-design button[data-zoom],.ff7-case .ff7-evolution-product button[data-zoom]{position:relative}
+.ff7-case .ff7-evolution-marker{position:absolute;left:var(--x);top:var(--y);z-index:2;display:grid;place-items:center;width:26px;height:26px;border:1px solid #fff;border-radius:50%;background:#d77846;color:#fff;font:750 11px/1 system-ui;box-shadow:0 2px 11px #0008;pointer-events:none}
+.ff7-case .ff7-evolution-observations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.ff7-case .ff7-evolution-observations p{padding:13px 0;border-top:1px solid #9daeb5;color:#435360;font-size:12px;line-height:1.7}
+.ff7-case .ff7-evolution-observations b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#d77846;color:#fff;font:750 10px/1 system-ui}
+.ff7-case .ff7-evolution-detail{margin-top:24px}
+.ff7-case .ff7-evolution-detail>span{display:block;margin-bottom:10px;font:750 10px/1.5 system-ui;letter-spacing:.1em;color:#55718b}
+.ff7-case .ff7-evolution-detail button{display:block;width:100%;height:280px;overflow:hidden;border:0;background:#101d30;cursor:zoom-in;padding:0}
+.ff7-case .ff7-evolution-detail img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transform:scale(1.55)}
+
+/* The site menu and lightbox take priority over any page-level floating control. */
+body.ff7-menu-open.ff7-case [class*="floating"],body.ff7-menu-open.ff7-case [class*="float-button"],body.ff7-menu-open.ff7-case [class*="fab"],body.ff7-lightbox-open.ff7-case [class*="floating"],body.ff7-lightbox-open.ff7-case [class*="float-button"],body.ff7-lightbox-open.ff7-case [class*="fab"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.ff7-menu-open.ff7-case vercel-live-feedback,body.ff7-lightbox-open.ff7-case vercel-live-feedback{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+@media(max-width:900px){
+  .ff7-case .ff7-voice-settings-visuals{grid-template-columns:minmax(220px,.78fr) minmax(0,1.22fr)}
+  .ff7-case .ff7-voice-ia-visual figure button{height:300px}
+  .ff7-case .ff7-voice-ia-visual figure button img{max-height:250px}
+}
+@media(max-width:700px){
+  .ff7-case .ff7-voice-v22 .ff7-section-head{margin-bottom:52px}
+  .ff7-case .ff7-voice-v22-research,.ff7-case .ff7-voice-v22-architecture,.ff7-case .ff7-voice-card-story,.ff7-case .ff7-voice-v22-settings{padding-top:34px}
+  .ff7-case .ff7-voice-v22-architecture,.ff7-case .ff7-voice-card-story,.ff7-case .ff7-voice-v22-settings{margin-top:65px}
+  .ff7-case .ff7-voice-journey-line{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+  .ff7-case .ff7-voice-opportunities article{grid-template-columns:1fr;gap:7px;padding:19px 0}
+  .ff7-case .ff7-voice-opportunities strong{font-size:13px}
+  .ff7-case .ff7-voice-ia-visual,.ff7-case .ff7-voice-ia-detail,.ff7-case .ff7-voice-card-visuals,.ff7-case .ff7-voice-settings-visuals,.ff7-case .ff7-evolution-observations{grid-template-columns:1fr}
+  .ff7-case .ff7-voice-ia-visual figure button{height:auto;min-height:220px}
+  .ff7-case .ff7-voice-ia-visual figure button img{max-height:250px}
+  .ff7-case .ff7-voice-ia-detail{gap:14px;padding:18px}
+  .ff7-case .ff7-voice-v22 .ff7-task-path{margin-top:50px;padding-top:38px}
+  .ff7-case .ff7-voice-card-visuals figure button,.ff7-case .ff7-voice-card-visuals .ff7-voice-final-cards button,.ff7-case .ff7-voice-card-visuals .ff7-voice-final-screen button{min-height:0}
+  .ff7-case .ff7-voice-card-visuals .ff7-voice-final-cards img{max-height:470px}
+  .ff7-case .ff7-voice-settings-full button img{max-height:590px}
+  .ff7-case .ff7-voice-settings-zones button img{max-height:380px}
+  .ff7-case .ff7-evolution-detail button{height:210px}
+}
+@media(prefers-reduced-motion:reduce){.ff7-case .ff7-voice-v22 *{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}
