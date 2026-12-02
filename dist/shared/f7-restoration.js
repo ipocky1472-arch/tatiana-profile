@@ -14,7 +14,7 @@
     research:['RESEARCH & STRATEGY','完整呈现用户调研、问题分析、设计目标与视觉策略；点击图片可放大阅读。'],
     adas:['ADAS DESIGN PROCESS','完整呈现信息元素、状态规范、仪表迭代、风险场景与功能界面。'],
     voice:['VOICE DESIGN PROCESS','完整呈现用户旅程、信息架构、卡片探索与个性化设置。'],
-    media:['MEDIA DESIGN PROCESS','完整呈现图标规范、内容卡片、音乐界面与会员信息方案。'],
+    media:['DESIGN EXPLORATION','按图标、内容卡片、音乐界面与会员信息浏览完整方案。'],
     related:['HUD & NAVIGATION','浏览 HUD、导航、天气与驾驶模式等关联座舱设计。']
   };
   const displayNames = {
@@ -106,6 +106,7 @@
       wrap.innerHTML='<summary>展开八组 ADAS 设计过程与方案探索</summary>';
       wrap.append(node);parent.append(wrap);
     }
+    else if(group==='media') document.querySelector('.ff7-media-v23-archive-body')?.append(node);
     else parent.append(node);
   });
 
@@ -285,41 +286,6 @@
     if(settings){setStepLabels(settingStepLabels);renderSettingsIntro();}
     else{setStepLabels(skillStepLabels);renderVoiceIntro();}
   }));
-
-  const mediaSlides=[
-    ['视觉与图标规范','1:5362','扁平大圆角图形连接功能语义与音乐内容，统一同一模块的图形语言。'],
-    ['内容卡片','1:5554','底色、描边、渐变与轻量纹理共同建立内容层级，卡片之间保持一致质感。'],
-    ['音乐界面','1:5664','播放信息、控制区与内容入口共享明确的阅读顺序，保留音乐内容的视觉焦点。'],
-    ['会员旧新对比','1:7042','对照会员等级、成长值、账号与权益在改版前后的信息关系。'],
-    ['会员最终页面','1:7143','最终方案用统一图标与轻量卡片区分层级，同时保留账号与权益的关联。']
-  ];
-  const mediaSwitcher=document.createElement('div');
-  mediaSwitcher.className='ff7-media-switcher';
-  mediaSwitcher.innerHTML=`<div class="ff7-source-heading"><div><span>MEDIA / DESIGN STATES</span><h3>视觉状态与方案对照</h3></div><p>点击切换图标、内容、播放与会员页面；切换效果仅用于网页浏览。</p></div>
-    <div class="ff7-media-tabs" role="tablist" aria-label="影音设计状态">${mediaSlides.map(([name],i)=>`<button type="button" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-index="${i}">${name}</button>`).join('')}</div>
-    <div class="ff7-media-stage" role="tabpanel" tabindex="0"><button type="button" data-zoom="" data-alt=""><img alt="" width="1920" height="1080" loading="lazy"><span>放大设计 ↗</span></button><div><h4></h4><p></p></div></div>`;
-  document.querySelector('#media-design .ff7-member')?.before(mediaSwitcher);
-  const mediaTabs=[...mediaSwitcher.querySelectorAll('[role="tab"]')];
-  function selectMedia(i){
-    const [name,id,description]=mediaSlides[i],item=original.portfolio.find(x=>x.id===id);
-    mediaTabs.forEach((tab,j)=>{tab.setAttribute('aria-selected',String(i===j));tab.tabIndex=i===j?0:-1;});
-    const img=mediaSwitcher.querySelector('.ff7-media-stage img');
-    fadeSwap(img,item);
-    mediaSwitcher.querySelector('[data-zoom]').dataset.zoom=item.src;
-    mediaSwitcher.querySelector('[data-zoom]').dataset.alt=name;
-    mediaSwitcher.querySelector('h4').textContent=name;
-    mediaSwitcher.querySelector('.ff7-media-stage p').textContent=description;
-  }
-  mediaTabs.forEach((tab,i)=>{
-    tab.addEventListener('click',()=>selectMedia(i));
-    tab.addEventListener('keydown',event=>{
-      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-      event.preventDefault();
-      const next=event.key==='Home'?0:event.key==='End'?mediaTabs.length-1:(i+(event.key==='ArrowRight'?1:-1)+mediaTabs.length)%mediaTabs.length;
-      mediaTabs[next].focus();selectMedia(next);
-    });
-  });
-  selectMedia(0);
 
   const reflectionAdas=document.querySelector('.ff7-reflection-grid article:first-child p');
   if(reflectionAdas)reflectionAdas.textContent='未开启与已激活说明系统是否工作；驾驶风险与方向盘操作提醒则分别回应道路风险和驾驶员注意。只有分开定义，才能在同一仪表中准确组合。';

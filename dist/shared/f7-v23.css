@@ -1,0 +1,80 @@
+/* F7 V2.3: the media story uses exported interface details, with full boards in an archive. */
+.ff7-case .ff7-media-v23 .ff7-section-head{margin-bottom:78px}
+.ff7-case .ff7-media-v23-keywords{margin-top:24px;color:#bca8cf;font:600 11px/1.7 system-ui;letter-spacing:.05em}
+.ff7-case .ff7-media-v23-keywords span{padding:0 10px;color:#7e7592}
+.ff7-case .ff7-media-v23-part{padding:66px 0 80px;border-top:1px solid #30394b}
+.ff7-case .ff7-media-v23-heading{display:grid;grid-template-columns:minmax(140px,.28fr) minmax(0,1fr);column-gap:50px;max-width:1080px;margin-bottom:34px}
+.ff7-case .ff7-media-v23-heading>span{grid-row:1/3;color:#c6b2dd;font:700 10px/1.7 system-ui;letter-spacing:.12em;padding-top:7px}
+.ff7-case .ff7-media-v23-heading h3{font-size:clamp(25px,3vw,38px);line-height:1.28;letter-spacing:-.045em;margin:0 0 15px}
+.ff7-case .ff7-media-v23-heading p{grid-column:2;font-size:13px;line-height:1.85;color:#b3bdc9;max-width:780px;margin:0}
+.ff7-case .ff7-media-v23 figure{margin:0;min-width:0}
+.ff7-case .ff7-media-v23 figure button{position:relative;display:block;width:100%;border:0;padding:0;background:transparent;color:#fff;cursor:zoom-in}
+.ff7-case .ff7-media-v23 figure button:focus-visible,.ff7-case .ff7-media-v23-archive summary:focus-visible{outline:2px solid #bca8e8;outline-offset:4px}
+.ff7-case .ff7-media-v23 figure button img{display:block;max-width:100%;height:auto;margin:auto}
+.ff7-case .ff7-media-v23-icon-compare{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:16px}
+.ff7-case .ff7-media-v23-icon-compare figure{background:#151c28;padding:22px 24px 27px;display:flex;flex-direction:column;justify-content:space-between;min-height:205px}
+.ff7-case .ff7-media-v23-icon-compare figcaption,.ff7-case .ff7-media-v23-member-compare figcaption{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 24px;font-size:12px;color:#c6d0dd}
+.ff7-case .ff7-media-v23 figcaption b{color:#d8c3ed;font:700 10px/1.5 system-ui;letter-spacing:.1em;white-space:nowrap}
+.ff7-case .ff7-media-v23-icon-compare button{min-height:110px;display:grid!important;place-items:center}
+.ff7-case .ff7-media-v23-icon-compare button img{width:100%;object-fit:contain}
+.ff7-case .ff7-media-v23-icon-matrix{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:26px 0 18px;border-block:1px solid #384151}
+.ff7-case .ff7-media-v23-icon-matrix figure{display:grid;justify-items:center;align-content:center;gap:12px;min-height:146px;border-right:1px solid #384151;padding:18px 8px}
+.ff7-case .ff7-media-v23-icon-matrix figure:last-child{border-right:0}
+.ff7-case .ff7-media-v23-icon-matrix img{width:72px;height:72px;object-fit:contain}
+.ff7-case .ff7-media-v23-icon-matrix figcaption{font-size:11px;color:#c5cbd3}
+.ff7-case .ff7-media-v23-rule{font-size:12px;line-height:1.7;color:#9eaabb;margin:0}
+.ff7-case .ff7-media-v23-home{background:#0a121f}
+.ff7-case .ff7-media-v23-home button img{width:100%}
+.ff7-case .ff7-media-v23-home button>span{position:absolute;right:15px;bottom:15px;padding:9px 12px;background:#0b1428e8;color:#fff;font-size:11px}
+.ff7-case .ff7-media-v23-home figcaption{padding:14px 0 0;font-size:12px;line-height:1.7;color:#aeb8c7}
+.ff7-case .ff7-media-v23-details{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:18px;margin-top:32px}
+.ff7-case .ff7-media-v23-details figure{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#151d2a;padding:25px 23px 22px;min-height:330px}
+.ff7-case .ff7-media-v23-details figure button{display:grid;place-items:center}
+.ff7-case .ff7-media-v23-details figure img{max-height:280px;object-fit:contain}
+.ff7-case .ff7-media-v23-details figcaption{display:grid;gap:7px;padding-top:17px;border-top:1px solid #3b4350}
+.ff7-case .ff7-media-v23-details figcaption span{font-size:11px;line-height:1.75;color:#aab6c5}
+.ff7-case .ff7-media-v23-member-compare{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:stretch}
+.ff7-case .ff7-media-v23-member-compare figure{background:#151d2a;padding:20px;display:grid;grid-template-rows:auto 1fr;align-items:center}
+.ff7-case .ff7-media-v23-member-compare figcaption{margin-bottom:20px}
+.ff7-case .ff7-media-v23-member-compare button{display:grid!important;place-items:center;min-height:180px}
+.ff7-case .ff7-media-v23-member-compare img{width:100%;object-fit:contain}
+.ff7-case .ff7-media-v23-levels{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.55fr);gap:28px;align-items:center;margin-top:22px!important;padding:25px;background:#17212d}
+.ff7-case .ff7-media-v23-levels figcaption{font-size:12px;line-height:1.8;color:#b8c1cc;max-width:320px}
+.ff7-case .ff7-media-v23-archive{border-top:1px solid #3b4350;padding-top:24px;margin-top:10px}
+.ff7-case .ff7-media-v23-archive>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;font-size:15px;font-weight:650}
+.ff7-case .ff7-media-v23-archive>summary span{font-size:11px;font-weight:400;color:#9ca8b8}
+.ff7-case .ff7-media-v23-archive .ff7-source-gallery{margin-top:34px;padding-top:28px;border-color:#3b4350}
+
+@media(max-width:900px){
+  .ff7-case .ff7-media-v23-heading{grid-template-columns:minmax(120px,.25fr) 1fr;gap:25px}
+  .ff7-case .ff7-media-v23-icon-compare{grid-template-columns:1fr 1fr}
+  .ff7-case .ff7-media-v23-icon-matrix img{width:62px;height:62px}
+  .ff7-case .ff7-media-v23-details{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .ff7-case .ff7-media-v23 .ff7-section-head{margin-bottom:40px}
+  .ff7-case .ff7-media-v23-keywords{font-size:10px;margin-top:18px}
+  .ff7-case .ff7-media-v23-part{padding:42px 0 52px}
+  .ff7-case .ff7-media-v23-heading{display:block;margin-bottom:23px}
+  .ff7-case .ff7-media-v23-heading>span{display:block;margin-bottom:13px}
+  .ff7-case .ff7-media-v23-heading h3{font-size:26px;margin-bottom:11px}
+  .ff7-case .ff7-media-v23-heading p{font-size:12px}
+  .ff7-case .ff7-media-v23-icon-compare,.ff7-case .ff7-media-v23-details,.ff7-case .ff7-media-v23-member-compare{grid-template-columns:1fr;gap:12px}
+  .ff7-case .ff7-media-v23-icon-compare figure{min-height:155px;padding:17px}
+  .ff7-case .ff7-media-v23-icon-compare figcaption,.ff7-case .ff7-media-v23-member-compare figcaption{margin-bottom:16px;font-size:11px}
+  .ff7-case .ff7-media-v23-icon-compare button{min-height:70px}
+  .ff7-case .ff7-media-v23-icon-matrix{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+  .ff7-case .ff7-media-v23-icon-matrix figure{min-height:112px;gap:5px;padding:11px 4px;border-bottom:1px solid #384151}
+  .ff7-case .ff7-media-v23-icon-matrix figure:nth-child(3n){border-right:0}
+  .ff7-case .ff7-media-v23-icon-matrix figure:nth-child(n+4){border-bottom:0}
+  .ff7-case .ff7-media-v23-icon-matrix img{width:55px;height:55px}
+  .ff7-case .ff7-media-v23-home figcaption{font-size:11px}
+  .ff7-case .ff7-media-v23-details{margin-top:15px}
+  .ff7-case .ff7-media-v23-details figure{min-height:230px;padding:18px}
+  .ff7-case .ff7-media-v23-details figure img{max-height:190px}
+  .ff7-case .ff7-media-v23-member-compare figure{padding:16px}
+  .ff7-case .ff7-media-v23-member-compare button{min-height:120px}
+  .ff7-case .ff7-media-v23-levels{grid-template-columns:1fr;padding:16px;gap:13px}
+  .ff7-case .ff7-media-v23-archive>summary{display:block;line-height:1.5}
+  .ff7-case .ff7-media-v23-archive>summary span{display:block;margin-top:5px}
+}
