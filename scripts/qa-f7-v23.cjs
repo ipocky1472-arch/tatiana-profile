@@ -76,6 +76,8 @@ const assert = (condition, message) => { if (!condition) throw new Error(message
         if (width === 1440 || width === 390) {
           await page.locator('#media-design').evaluate(el => scrollTo(0, el.offsetTop - 90));
           await page.screenshot({ path: path.join(output, `media-top-${label}.png`) });
+          await page.locator('.ff7-media-v23-icon-compare').scrollIntoViewIfNeeded();
+          await page.screenshot({ path: path.join(output, `media-icons-${label}.png`) });
           await page.locator('.ff7-media-v23-home').scrollIntoViewIfNeeded();
           await page.screenshot({ path: path.join(output, `media-home-${label}.png`) });
           await page.locator('.ff7-media-v23-membership').scrollIntoViewIfNeeded();
@@ -84,6 +86,10 @@ const assert = (condition, message) => { if (!condition) throw new Error(message
 
         const archive = page.locator('.ff7-media-v23-archive');
         await act(page.locator('.ff7-media-v23-archive > summary'));
+
+        await act(page.locator('.ff7-media-v23-after-icons button').first());
+        assert(await page.locator('#ff7-lightbox').evaluate(el => el.open), `${label} icon zoom did not open`);
+        await act(page.locator('.ff7-lightbox-close'));
         assert(await archive.getAttribute('open') !== null, `${label} media archive failed to expand`);
         assert(await archive.locator('[role="tab"]').count() === 6, `${label} media board count changed`);
         await act(archive.locator('[role="tab"]').last());
