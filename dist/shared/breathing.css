@@ -125,9 +125,26 @@
 @media(max-width:700px){.motion-feature-phone{width:183px;height:auto}}
 
 /* Presentation frame only: the restored app screen and timing stay untouched. */
-.breathing-hero{background:linear-gradient(180deg,#f8d4bb 0 48%,#fffaf6 48%)}
+.breathing-hero{background:linear-gradient(180deg,#f8d4bb 0 65%,#fffaf6 65%)}
 .breathing-hero h1{font-size:clamp(50px,5.1vw,72px);line-height:1.17;letter-spacing:-.055em}
 .breathing-demo-section h2,.breathing-rules h2{font-size:clamp(34px,3.7vw,52px);line-height:1.24}
 .breathing-demo-grid{border:1px solid #f2e5db;box-shadow:0 26px 70px #5c392117}
 .motion-feature-visual:before{content:"";position:absolute;inset:3% 5%;border-radius:47% 53% 43% 57%;background:radial-gradient(ellipse at 30% 45%,#ffd8c4c7,transparent 56%),radial-gradient(ellipse at 72% 55%,#ded7ef9c,transparent 56%);filter:blur(30px);pointer-events:none}
 @media(max-width:700px){.breathing-hero h1{font-size:clamp(45px,12vw,54px)}.breathing-demo-section h2,.breathing-rules h2{font-size:clamp(30px,8vw,38px)}}
+
+/* Case-study navigation and content hierarchy; the course screen is unchanged. */
+.breathing-page section[id]{scroll-margin-top:82px}
+.breathing-chapter-nav{background:#fffaf6;border-bottom:1px solid #eee2d9}
+.breathing-chapter-nav .breathing-wrap{display:flex;align-items:center;gap:32px;min-height:58px;overflow-x:auto;scrollbar-width:thin}
+.breathing-chapter-nav a{flex:0 0 auto;padding:18px 0;color:#746960;font-size:12px;font-weight:650;white-space:nowrap}
+.breathing-chapter-nav a:hover,.breathing-chapter-nav a:focus-visible{color:#a75e35;outline:none;box-shadow:inset 0 -2px #d98a5d}
+.breathing-feedback{padding:88px 0;background:#fffaf6}
+.breathing-feedback h2,.breathing-attribution h2{font-size:clamp(30px,3.3vw,46px);line-height:1.24;letter-spacing:-.05em}
+.breathing-feedback-intro{max-width:800px;margin-top:18px!important;color:#706761;font-size:14px;line-height:1.9}
+.feedback-lines{margin-top:30px;border-top:1px solid #e8dbd1}
+.feedback-lines>div{display:grid;grid-template-columns:130px 1fr;gap:26px;padding:18px 0;border-bottom:1px solid #e8dbd1}
+.feedback-lines strong{font-size:13px;color:#553f32}
+.feedback-lines p{font-size:13px;line-height:1.75;color:#786f69}
+.breathing-attribution h2{margin-bottom:17px}
+.breathing-attribution p{max-width:810px}
+@media(max-width:700px){.breathing-chapter-nav .breathing-wrap{gap:24px;min-height:52px}.breathing-chapter-nav a{padding:15px 0}.breathing-feedback{padding:68px 0}.feedback-lines>div{grid-template-columns:1fr;gap:5px}}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="睡眠 APP 4-7-8 呼吸课程设计：以连续圆环缩放、阶段指示与倒计时呈现呼吸节奏的 UI Motion Design 项目。">
+  <meta name="description" content="睡眠 APP 呼吸课程设计：以 4–7–8 时间节奏、圆环尺度变化和阶段反馈呈现呼吸动作的微交互与动效探索。">
   <title>睡眠 APP 呼吸课程设计 — UX/UI Portfolio</title>
   <link rel="canonical" href="https://tatiana-profile.vercel.app/projects/breathing/">
   <link rel="stylesheet" href="/shared/nav.css">
@@ -23,13 +23,13 @@
     </div>
   </header>
   <main id="breathing-main">
-    <section class="breathing-hero">
+    <section class="breathing-hero" id="overview" aria-labelledby="breathing-title">
       <div class="breathing-wrap breathing-hero-grid">
         <div class="breathing-hero-copy">
-          <p class="breathing-kicker">MOTION &amp; INTERACTION EXPLORATION</p>
-          <h1>睡眠 APP<br><span>呼吸课程设计</span></h1>
-          <p>围绕 4–7–8 呼吸节奏，将圆环尺寸、阶段高亮、倒计时与课程进度组织为连续反馈，让用户在低干扰界面中跟随节奏完成练习。</p>
-          <div class="breathing-tags"><span>UI MOTION DESIGN</span><span>MICRO-INTERACTION</span><span>4–7–8 BREATHING</span></div>
+          <p class="breathing-kicker">BREATHING COURSE DESIGN</p>
+          <h1 id="breathing-title">睡眠 APP<br><span>呼吸课程设计</span></h1>
+          <p>让呼吸节奏成为可感知的交互。以 4–7–8 呼吸课程为场景，通过圆环尺度变化、阶段反馈与时间同步，将抽象的呼吸节奏转化为连续、直观的视觉引导。</p>
+          <div class="breathing-tags"><span>微交互与动效探索</span><span>课程界面与交互原型</span><span>时间驱动交互</span></div>
         </div>
         <div class="breathing-hero-card" aria-hidden="true">
           <div class="breathing-hero-phone"><img src="/projects/breathing/assets/figma-original-initial.png" alt=""></div>
@@ -37,9 +37,13 @@
       </div>
     </section>
 
+    <nav class="breathing-chapter-nav" aria-label="睡眠案例章节">
+      <div class="breathing-wrap"><a href="#overview">项目概览</a><a href="#motion-rules">动效规则</a><a href="#interaction-feedback">交互反馈</a><a href="#reflection">设计复盘</a></div>
+    </nav>
+
     <section class="breathing-demo-section" aria-labelledby="prototype-title">
       <div class="breathing-wrap">
-        <div class="breathing-section-head"><span>01 / INTERACTIVE PROTOTYPE</span><div><h2 id="prototype-title">用连续变化，呈现四轮完整呼吸。</h2><p>完整课程为 01:16，由四轮 19 秒呼吸组成。每轮依次经历 4 秒吸气、7 秒屏息与 8 秒呼气，圆环、阶段指示、倒计时和课程进度沿同一时间轴更新。</p></div></div>
+        <div class="breathing-section-head"><span>01 / PROJECT OVERVIEW</span><div><h2 id="prototype-title">让时间信息成为动作引导</h2><p>呼吸课程需要按节奏完成吸气、屏息与呼气。连续的圆环变化提示动作方向，阶段名称和倒计时确认当前位置；下方原型可直接开始、暂停与继续。</p></div></div>
         <div class="breathing-demo-grid">
           <div class="prototype-stage">
             <div class="phone-prototype" data-breathing-prototype>
@@ -65,28 +69,43 @@
           </div>
           <div class="demo-copy">
             <p class="breathing-kicker">LIVE DEMO</p>
-            <h3>跟随阶段，而不是切换三张静态图。</h3>
-            <p>手机内部界面遵循原始画板比例与视觉层级。暂停后时间、圆环和总进度同时停止；继续后从同一位置恢复，完成四轮后才进入结束状态。</p>
+            <h3>跟随 4–7–8 节奏</h3>
+            <p>吸气时圆环扩大，屏息时保持，呼气时缩小。网页原型以同一计时状态驱动圆环、倒计时和课程进度。</p>
             <div class="demo-status" aria-live="polite"><span>当前状态</span><strong data-demo-phase>准备开始</strong><p data-demo-copy>点击手机中央的 START，开始 76 秒完整课程。</p></div>
             <div class="demo-actions" data-demo-actions><button type="button" data-external-toggle>开始课程</button><button type="button" data-breath-restart hidden>重新开始</button></div>
-            <p class="demo-note">完整课程按 4 ×（4 秒吸气 + 7 秒屏息 + 8 秒呼气）运行，总时长 01:16。</p>
+            <p class="demo-note">网页原型：4 轮 ×（吸气 4 秒 + 屏息 7 秒 + 呼气 8 秒）＝ 01:16。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="breathing-rules" aria-labelledby="rules-title">
+    <section class="breathing-rules" id="motion-rules" aria-labelledby="rules-title">
       <div class="breathing-wrap breathing-rules-grid">
-        <div class="breathing-rules-copy"><p class="breathing-kicker">02 / MOTION RULES</p><h2 id="rules-title">柔和扩张、稳定保持、缓慢回落。</h2><p>动作指示跟随时间推进。浅橙色降低视觉刺激，同心圆的尺度变化承担主要节奏提示，文字与数字只补充当前阶段。</p><span class="breathing-color"># F9DDC9</span></div>
+        <div class="breathing-rules-copy"><p class="breathing-kicker">02 / MOTION RULES</p><h2 id="rules-title">用视觉变化表达呼吸节奏</h2><p>4 秒吸气、7 秒屏息、8 秒呼气组成一轮 19 秒节奏。圆环的尺度变化对应动作，阶段名称与倒计时提供明确的时间反馈。</p><span class="breathing-color">#F9DDC9</span></div>
         <div class="rule-list">
-          <article class="rule-card"><span>INHALE · 4S</span><div class="rule-ring"></div><h3>吸气扩大</h3><p>圆环从较小尺度连续扩张，建立吸气节奏。</p></article>
-          <article class="rule-card"><span>HOLD · 7S</span><div class="rule-ring"></div><h3>屏息保持</h3><p>尺度保持稳定，阶段高亮与倒计时继续推进。</p></article>
-          <article class="rule-card"><span>EXHALE · 8S</span><div class="rule-ring"></div><h3>呼气缩小</h3><p>圆环缓慢收回，呼气时长通过连续变化被感知。</p></article>
+          <article class="rule-card"><span>INHALE · 4S</span><div class="rule-ring"></div><h3>吸气</h3><p>圆环连续扩大，提示吸气方向与持续时间。</p></article>
+          <article class="rule-card"><span>HOLD · 7S</span><div class="rule-ring"></div><h3>屏息</h3><p>圆环保持尺度，阶段指示与倒计时继续更新。</p></article>
+          <article class="rule-card"><span>EXHALE · 8S</span><div class="rule-ring"></div><h3>呼气</h3><p>圆环连续缩小，提示呼气过程直至下一轮。</p></article>
         </div>
       </div>
     </section>
 
-    <section class="breathing-attribution"><div class="breathing-wrap attribution-grid"><span>03 / PROJECT NOTE</span><div><p>项目聚焦睡眠 APP 呼吸课程的界面与动效表达。网页原型依据静态界面和动效说明，将圆环缩放、阶段切换与倒计时实现为可操作的时间驱动演示。</p><small>Figma 历史署名：张耀中—设计（2022）。源文件中的“影笑科技测试”为历史测试标记，本页不据此声明客户关系、商业上线或测试成果。</small></div></div></section>
+    <section class="breathing-feedback" id="interaction-feedback" aria-labelledby="feedback-title">
+      <div class="breathing-wrap attribution-grid">
+        <span>03 / INTERACTION &amp; FEEDBACK</span>
+        <div>
+          <h2 id="feedback-title">让阶段、动作与课程进度保持同步</h2>
+          <p class="breathing-feedback-intro">顶部阶段指示确认当前动作，圆环提供连续节奏，中央倒计时显示当前阶段的剩余时间，曲线进度条与 01:16 总时长说明整段课程的进展。白色界面与浅橙色同心圆让注意力集中在当前动作。</p>
+          <div class="feedback-lines" aria-label="课程状态与操作反馈">
+            <div><strong>动作阶段</strong><p>吸气、屏息、呼气按 4–7–8 顺序循环；阶段切换时名称、数字和顶部指示同步变化。</p></div>
+            <div><strong>运行状态</strong><p>START 进入课程；Pause 同时停止阶段倒计时、圆环尺度与总进度；Resume 从暂停位置继续。</p></div>
+            <div><strong>课程结束</strong><p>网页原型在四轮结束、计时到达 01:16 后显示 Complete，圆环恢复初始尺度，并提供重新开始操作。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="breathing-attribution" id="reflection" aria-labelledby="reflection-title"><div class="breathing-wrap attribution-grid"><span>04 / DESIGN REFLECTION</span><div><h2 id="reflection-title">动效不仅是视觉表现，也是信息反馈</h2><p>圆环的扩大、保持与缩小分别对应呼吸动作；阶段名称和倒计时让这一变化可判断。时间驱动交互中，开始、暂停、继续和结束都需要保持动作反馈与整体进度的一致性。</p></div></div></section>
   </main>
   <footer class="breathing-footer"><div class="breathing-wrap"><span>UI MOTION DESIGN</span><span>4–7–8 BREATHING COURSE</span></div></footer>
 </body>
